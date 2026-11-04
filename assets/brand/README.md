@@ -6,6 +6,7 @@ intended to remain recognizable at small sizes.
 - **Name:** Blog Dawg
 - **CLI:** `blogdawg`
 - **App icon:** [app-icon.png](app-icon.png), full-bleed square PNG
+- **Social preview:** [social-preview.png](social-preview.png), 1280×640 at 2x, set as the GitHub repository card
 - **Palette:** electric lime `#D5F45B`, ink `#171A16`, warm ivory `#F5F2E8`
 - **Voice:** direct, useful and confident; evidence before promises
 - **Positioning:** CLI-first blogs and directories, built for SEO and AI-readable content

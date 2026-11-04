@@ -4,10 +4,10 @@
 
 # Blog Dawg
 
-**Beautiful blogs. Useful directories. Your agent runs the whole thing.**
+**The blog and directory platform built for SEO, AEO and AI agents.**
 
-SEO foundations, AI-readable Markdown, and complete CLI control.<br>
-Static pages. Your content. Your brand.
+Fully CLI-based, so your coding agent can run it end to end.<br>
+Fully customizable, so it looks and sounds like your brand.
 
 [See it](#see-it) · [Get started](#get-started) · [Docs](#docs)
 
@@ -45,12 +45,13 @@ Static pages. Your content. Your brand.
 | | What comes with it |
 | --- | --- |
 | **SEO** | Static HTML, canonicals, structured data, sitemaps, RSS/Atom, redirects and publishing checks. |
-| **AEO** | Markdown for every page type, visible sources, author information and structured facts. |
-| **CLI** | Read and write content, settings, templates, ads, forms and directory data. JSON output for agents. |
+| **AEO** | A Markdown twin of every page, `llms.txt`, visible sources, author information and structured facts, so AI answers can read and cite you. |
+| **Agentic** | Every action is a CLI command with JSON output: content, settings, templates, ads, forms and directory data. Agent skills included. An autopilot researches, writes, checks and illustrates posts. |
+| **Your brand** | Your colours, type, logo, header and footer, with every component restyled to match. `brand capture` reads them from your live site. |
 | **Speed** | Static delivery, optional segmented search and Cloudflare asset-capacity checks. |
 
-Three templates: **Guide, Studio, Editorial**. Add infographics, PDF downloads,
-listening controls, your own banners and lead forms—without building a CMS.
+Three templates (**Guide, Studio, Editorial**), each fully customizable. Add infographics,
+PDF downloads, listening controls, your own banners and lead forms, without building a CMS.
 
 ## Get started
 

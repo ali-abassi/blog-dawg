@@ -1,7 +1,7 @@
 {
   "name": "@aliabassi/blogdawg",
   "version": "0.14.1",
-  "description": "Blog Dawg: CLI-first blogs and directories with SEO checks, AI-readable Markdown, and fast static delivery.",
+  "description": "Blog and directory platform optimized for SEO and AEO. Fully CLI-based for coding agents, and fully customizable to your brand.",
   "keywords": [
     "blog",
     "static-site-generator",
