@@ -1,0 +1,7 @@
+{{#intro_html}}<div class="bk-body">{{{intro_html}}}</div>{{/intro_html}}
+{{#has_prerequisites}}<h2>Before you start</h2>
+<ul>{{#prerequisites}}<li>{{.}}</li>{{/prerequisites}}</ul>{{/has_prerequisites}}
+{{#time}}<p class="bk-meta">Time needed: {{time}}</p>{{/time}}
+<ol>{{#steps}}<li><strong>{{title}}</strong><br>{{{detail_html}}}</li>{{/steps}}</ol>
+{{#has_mistakes}}<h2>Mistakes to avoid</h2>
+<ul>{{#mistakes}}<li>{{.}}</li>{{/mistakes}}</ul>{{/has_mistakes}}

@@ -1,0 +1,56 @@
+{
+  "siteName": "Tidepool",
+  "origin": "https://tidepool.team",
+  "basePath": "/blog",
+  "description": "Async standups for small teams: guides, research, and honest comparisons.",
+  "publisher": {
+    "type": "Organization",
+    "name": "Tidepool",
+    "logo": "/blog/logo.svg",
+    "sameAs": ["https://x.com/tidepoolteam"]
+  },
+  "nav": {
+    "homeLabel": "Tidepool",
+    "homeUrl": "/",
+    "links": [
+      { "label": "Product", "href": "/product" },
+      { "label": "Pricing", "href": "/pricing" }
+    ]
+  },
+  "brand": {
+    "accent": "#0a6cff",
+    "logo": "/blog/logo.svg"
+  },
+  "hubs": [
+    { "key": "category/guides", "name": "Standup guides", "blurb": "Practical playbooks for running standups your team won't dread.", "published": true },
+    { "key": "category/research", "name": "Research notes", "blurb": "Small surveys and benchmarks from real teams, with methods attached.", "published": true }
+  ],
+  "authors": [
+    {
+      "id": "june",
+      "name": "June Park",
+      "role": "Founder",
+      "avatar": "/blog/avatars/june.svg",
+      "bio": "June founded Tidepool after running standups for six distributed teams. She writes about async work.",
+      "location": "Portland",
+      "website": "https://tidepool.team",
+      "socials": { "x": "junepark" }
+    }
+  ],
+  "families": [
+    {
+      "name": "benchmarks",
+      "urlPattern": "benchmarks/{slug}",
+      "template": "family-benchmarks.html",
+      "titleCompose": "{title}",
+      "descriptionCompose": "{description}",
+      "minimums": { "minWords": 400, "minExamples": 0, "uniqueDataRatio": 0.4 }
+    }
+  ],
+  "cta": {
+    "title": "Run standups async",
+    "body": "Tidepool collects updates while your team sleeps. Free for teams under ten.",
+    "linkLabel": "Start free",
+    "linkHref": "/signup"
+  }
+}

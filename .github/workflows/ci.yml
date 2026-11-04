@@ -1,0 +1,32 @@
+name: Publishing checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: packages/cli/package-lock.json
+      - run: npm ci --prefix packages/cli
+      - run: npm run build --prefix packages/cli
+      - run: npx vitest run --maxWorkers=2
+        working-directory: packages/cli
+      - run: node scripts/verify-seo-upgrade.mjs
+      - name: Verify fresh consumer package
+        shell: bash
+        run: |
+          package_dir="$(mktemp -d)"
+          npm pack ./packages/cli --pack-destination "$package_dir"
+          node scripts/verify-package.mjs "$package_dir"/*.tgz "$package_dir/consumer.json"
+          node -e 'const r=require(process.argv[1]); require("node:child_process").execFileSync(process.execPath,["scripts/verify-directory-package.mjs",r.cli],{stdio:"inherit"})' "$package_dir/consumer.json"

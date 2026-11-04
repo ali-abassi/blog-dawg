@@ -1,0 +1,29 @@
+{
+  "title": "Start with a question worth answering",
+  "subtitle": "A practical field guide from Harbor Notes",
+  "items": [
+    {
+      "title": "Choose one real question",
+      "body": "Use the reader\u2019s own words to define one specific decision."
+    },
+    {
+      "title": "Build a small evidence pack",
+      "body": "Keep the source URL beside each consequential claim."
+    },
+    {
+      "title": "Show the work behind the advice",
+      "body": "Use a worked example to make your reasoning inspectable."
+    },
+    {
+      "title": "Make one thing worth saving",
+      "body": "Offer a checklist, comparison, or diagram the reader can reuse."
+    },
+    {
+      "title": "End with a useful next step",
+      "body": "Connect the final action to the question the article promised to answer."
+    }
+  ],
+  "sources": [
+    "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "publishing-checklist",
+      "query": "blog post publishing checklist",
+      "intent": "informational",
+      "hub": "category/writing",
+      "post": "publishing-checklist",
+      "format": "how-to",
+      "audience": "Independent publishers and small editorial teams",
+      "angle": "A final review organized around what the reader can actually use, with an explicit source and promise check.",
+      "questions": [
+        "Does the opening answer the title?",
+        "Can the main claim be verified?",
+        "Do the reader resource and links work?"
+      ],
+      "evidence": [
+        "Verify every check against the sample article and record a pass or a specific correction."
+      ],
+      "sources": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      ],
+      "resource": "A downloadable pre-publication checklist."
+    },
+    {
+      "id": "useful-article",
+      "query": "how to write a useful blog post",
+      "intent": "informational",
+      "hub": "category/writing",
+      "post": "useful-article",
+      "format": "essay",
+      "audience": "Independent publishers and small editorial teams",
+      "angle": "Work backward from one reader decision and show how explanation, example and limits support it.",
+      "questions": [
+        "What should the reader be able to decide or do?",
+        "What example makes the advice testable?",
+        "When does the advice not apply?"
+      ],
+      "evidence": [
+        "Annotate an original before-and-after paragraph and explain each editorial change."
+      ],
+      "sources": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      ],
+      "resource": "An editable worksheet for defining the reader task."
+    },
+    {
+      "id": "shareable-diagram",
+      "query": "how to make a blog infographic",
+      "intent": "informational",
+      "hub": "category/writing",
+      "post": "shareable-diagram",
+      "format": "how-to",
+      "audience": "Independent publishers and small editorial teams",
+      "angle": "Turn one article argument into a source-linked diagram, with a readable inline version and social exports.",
+      "questions": [
+        "Which idea is clearer as a diagram?",
+        "What should the visual leave out?",
+        "How do the source and accessible summary travel with it?"
+      ],
+      "evidence": [
+        "Export the same source-grounded diagram in inline, Pinterest and X sizes and inspect labels at actual display widths."
+      ],
+      "sources": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      ],
+      "resource": "A one-page visual planning and export checklist."
+    },
+    {
+      "id": "content-brief",
+      "query": "how to write a content brief",
+      "intent": "informational",
+      "hub": "category/writing",
+      "post": "",
+      "format": "how-to",
+      "audience": "Independent publishers and small editorial teams",
+      "angle": "Build a brief around one decision, the evidence needed to support it, and a resource the reader can use immediately.",
+      "questions": [
+        "How narrow should the reader problem be?",
+        "What original evidence belongs in the brief?",
+        "How do we check the draft delivered the promised answer?"
+      ],
+      "evidence": [
+        "Create one original worked brief for an editorial checklist article.",
+        "Show the initial brief and a revised version with the changes annotated.",
+        "Validate linked primary sources before using them as support."
+      ],
+      "sources": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      ],
+      "resource": "An editable content brief with evidence and infographic sections."
+    },
+    {
+      "id": "readability-field-test",
+      "query": "blog post readability",
+      "intent": "informational",
+      "hub": "category/field-notes",
+      "post": "",
+      "format": "comparison",
+      "audience": "Independent publishers and small editorial teams",
+      "angle": "",
+      "questions": [
+        "Does a clearer section structure help readers find the answer?",
+        "How should a small editorial test distinguish observation from a general claim?"
+      ],
+      "evidence": [],
+      "sources": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      ],
+      "resource": "A task-based reader-test recording sheet."
+    }
+  ]
+}

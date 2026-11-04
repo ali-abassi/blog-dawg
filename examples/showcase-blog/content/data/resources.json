@@ -1,0 +1,362 @@
+[
+  {
+    "slug": "audience-question-map",
+    "title": "Audience question map",
+    "description": "Start with the decision your reader needs to make. Turn a broad topic into a clear, useful brief.",
+    "category": "planning",
+    "type": "Brief",
+    "bestFor": "Choosing an article angle",
+    "pricing": "Free guide",
+    "body": "## Begin with a real decision\nCollect the exact questions people ask before they can move forward. Keep the original wording beside your interpretation so the brief does not quietly change their problem. Group questions by the decision they support, then choose one that your team can answer with useful evidence.\n\n## Make the brief concrete\nWrite the reader, situation, question, and desired next step on separate lines. Add an example of a successful answer and a short list of topics that belong elsewhere. This gives the writer a boundary and gives the editor a fair way to judge the finished piece.\n\n## Review before drafting\nAsk someone unfamiliar with the topic to explain the promise back to you. If they describe a different problem, revise the brief first.",
+    "sources": [
+      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    ],
+    "snapshot": "2026-10-25",
+    "draft": "false",
+    "tags": [
+      "planning",
+      "brief"
+    ],
+    "facts": [
+      {
+        "label": "Format",
+        "value": "Brief"
+      },
+      {
+        "label": "Made by",
+        "value": "Harbor Notes · sample publication"
+      }
+    ],
+    "website": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+    "websiteLabel": "Read the source",
+    "noindex": "false",
+    "facets": {
+      "stage": [
+        "starting"
+      ],
+      "format": [
+        "framework"
+      ]
+    }
+  },
+  {
+    "slug": "claim-evidence-ledger",
+    "title": "Claim evidence ledger",
+    "description": "Keep claims, supporting sources, and unresolved questions together before they reach a published page.",
+    "category": "research",
+    "type": "Worksheet",
+    "bestFor": "Articles with factual claims",
+    "pricing": "Free guide",
+    "body": "## Build an inspectable record\nCreate a row for every claim that a reader could reasonably challenge. Store the wording you intend to publish, the source that supports it, when you checked it, and any qualifications. Separate your own observation from something reported by a vendor or another writer.\n\n## Check the original material\nOpen the source and read the surrounding explanation. A headline or search snippet may leave out the population, timeframe, or conditions that make a statement true. Record those limits beside the claim instead of relying on memory during editing.\n\n## Resolve gaps honestly\nWhen evidence is missing, narrow the statement, label the uncertainty, or remove it. The purpose of this worksheet is a defensible article, not a collection of impressive links.",
+    "sources": [
+      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    ],
+    "snapshot": "2026-10-25",
+    "draft": "false",
+    "tags": [
+      "research",
+      "worksheet"
+    ],
+    "facts": [
+      {
+        "label": "Format",
+        "value": "Worksheet"
+      },
+      {
+        "label": "Made by",
+        "value": "Harbor Notes · sample publication"
+      }
+    ],
+    "website": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+    "websiteLabel": "Read the source",
+    "noindex": "false",
+    "facets": {
+      "stage": [
+        "refining"
+      ],
+      "format": [
+        "framework"
+      ]
+    }
+  },
+  {
+    "slug": "comparison-test-plan",
+    "title": "Comparison test plan",
+    "description": "Compare options against the same task, inputs, and criteria so your recommendation has a visible basis.",
+    "category": "research",
+    "type": "Framework",
+    "bestFor": "Reviews and alternatives",
+    "pricing": "Free guide",
+    "body": "## Define the job first\nChoose a realistic task that your intended reader actually needs to complete. Describe the input, expected output, available budget, and constraints before trying any option. A comparison becomes easier to trust when the reader can see what was held constant.\n\n## Record the attempts\nSave the actual outputs, settings, errors, and manual adjustments. Include unsuccessful attempts when they change the recommendation. If you could not access a feature, say that directly rather than filling its row with an assumption.\n\n## Explain the tradeoff\nRecommend an option for a specific situation and show which evidence led there. A different reader may value speed, control, or simplicity differently. Give them enough context to make that choice without adopting your preferences blindly.",
+    "sources": [
+      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    ],
+    "snapshot": "2026-10-25",
+    "draft": "false",
+    "tags": [
+      "research",
+      "framework"
+    ],
+    "facts": [
+      {
+        "label": "Format",
+        "value": "Framework"
+      },
+      {
+        "label": "Made by",
+        "value": "Harbor Notes · sample publication"
+      }
+    ],
+    "website": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+    "websiteLabel": "Read the source",
+    "noindex": "false",
+    "facets": {
+      "stage": [
+        "refining"
+      ],
+      "format": [
+        "framework"
+      ]
+    }
+  },
+  {
+    "slug": "first-draft-outline",
+    "title": "First-draft outline",
+    "description": "Build an article around the answer, the evidence, and the next step—not a pile of disconnected headings.",
+    "category": "planning",
+    "type": "Template",
+    "bestFor": "Moving from brief to draft",
+    "pricing": "Free guide",
+    "body": "## Put the answer near the beginning\nDraft the shortest useful response to the central question before writing the introduction. Use it to decide which sections the article needs. Each heading should help the reader understand, apply, or verify that response.\n\n## Arrange the supporting material\nPlace definitions before unfamiliar details and put an example next to the concept it demonstrates. Keep optional background in a clearly named section so an experienced reader can skip it without losing the main argument.\n\n## Test the reading order\nRead only the title, headings, and opening sentence of each section. The sequence should still make sense. Remove sections that repeat the same job, and add a transition where the argument jumps over a necessary explanation.",
+    "sources": [
+      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    ],
+    "snapshot": "2026-10-25",
+    "draft": "false",
+    "tags": [
+      "planning",
+      "template"
+    ],
+    "facts": [
+      {
+        "label": "Format",
+        "value": "Template"
+      },
+      {
+        "label": "Made by",
+        "value": "Harbor Notes · sample publication"
+      }
+    ],
+    "website": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+    "websiteLabel": "Read the source",
+    "noindex": "false",
+    "facets": {
+      "stage": [
+        "starting"
+      ],
+      "format": [
+        "framework"
+      ]
+    }
+  },
+  {
+    "slug": "image-purpose-check",
+    "title": "Image purpose check",
+    "description": "Choose visuals that explain something specific, then give each one useful context and accessible text.",
+    "category": "publishing",
+    "type": "Checklist",
+    "bestFor": "Screenshots and diagrams",
+    "pricing": "Free guide",
+    "body": "## Give the image a job\nWrite down what the reader should understand after seeing the visual. A screenshot can show where to click; a diagram can explain a relationship; a photograph can provide evidence of an actual result. If the image adds no information, reconsider whether it belongs.\n\n## Keep the explanation nearby\nPlace the visual beside the relevant passage and write a caption when the reader needs context. Describe meaningful information in alternative text. Decorative images can use an empty alternative when they communicate nothing beyond nearby text.\n\n## Inspect the small version\nOpen the page on a narrow screen. Labels should remain legible, important details should survive the crop, and the layout should reserve space while the asset loads. Link to a larger version when the detail warrants it.",
+    "sources": [
+      "https://developers.google.com/search/docs/appearance/google-images"
+    ],
+    "snapshot": "2026-10-25",
+    "draft": "false",
+    "tags": [
+      "publishing",
+      "checklist"
+    ],
+    "facts": [
+      {
+        "label": "Format",
+        "value": "Checklist"
+      },
+      {
+        "label": "Made by",
+        "value": "Harbor Notes · sample publication"
+      }
+    ],
+    "website": "https://developers.google.com/search/docs/appearance/google-images",
+    "websiteLabel": "Read the source",
+    "noindex": "false",
+    "facets": {
+      "stage": [
+        "ready"
+      ],
+      "format": [
+        "framework"
+      ]
+    }
+  },
+  {
+    "slug": "reader-walkthrough",
+    "title": "Reader walkthrough",
+    "description": "Give a fresh reader a realistic task and watch where the article helps—or leaves them guessing.",
+    "category": "publishing",
+    "type": "Exercise",
+    "bestFor": "Checking clarity before launch",
+    "pricing": "Free guide",
+    "body": "## Choose a concrete task\nAsk a reader to use the draft to make a decision or complete a small action. Avoid asking only whether they like the writing; agreement gives you less evidence than observing where they pause or lose confidence.\n\n## Let the page do the explaining\nKeep your own explanation out of the exercise. Note unfamiliar terms, missing prerequisites, confusing controls, and places where the reader looks for proof. Their route through the article may differ from the order you expected.\n\n## Revise the cause\nFix the specific missing explanation or ambiguous instruction behind each difficulty. Repeat the affected step after editing. A successful walkthrough supports that task with that reader; it does not establish that every audience will have the same experience.",
+    "sources": [
+      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    ],
+    "snapshot": "2026-10-25",
+    "draft": "false",
+    "tags": [
+      "publishing",
+      "exercise"
+    ],
+    "facts": [
+      {
+        "label": "Format",
+        "value": "Exercise"
+      },
+      {
+        "label": "Made by",
+        "value": "Harbor Notes · sample publication"
+      }
+    ],
+    "website": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+    "websiteLabel": "Read the source",
+    "noindex": "false",
+    "facets": {
+      "stage": [
+        "ready"
+      ],
+      "format": [
+        "framework"
+      ]
+    }
+  },
+  {
+    "slug": "source-refresh-calendar",
+    "title": "Source refresh calendar",
+    "description": "Track which references can change and schedule a real review of the claims that depend on them.",
+    "category": "research",
+    "type": "Planner",
+    "bestFor": "Maintaining reference content",
+    "pricing": "Free guide",
+    "body": "## Identify what can change\nMark claims about pricing, product capabilities, policies, and availability as candidates for review. Record which passages depend on each source so a change can be traced through the article instead of patched in one isolated sentence.\n\n## Match the cadence to the subject\nChoose a review interval based on how quickly the subject moves and how costly stale information would be for the reader. Stable explanations may need less attention than a comparison of frequently updated services. Keep the owner and next check visible.\n\n## Update with evidence\nWhen a meaningful fact changes, inspect the original source, revise the affected recommendation, and record what changed. Change the visible review date only after doing that work. A fresh timestamp alone does not make old guidance current.",
+    "sources": [
+      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    ],
+    "snapshot": "2026-10-25",
+    "draft": "false",
+    "tags": [
+      "research",
+      "planner"
+    ],
+    "facts": [
+      {
+        "label": "Format",
+        "value": "Planner"
+      },
+      {
+        "label": "Made by",
+        "value": "Harbor Notes · sample publication"
+      }
+    ],
+    "website": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+    "websiteLabel": "Read the source",
+    "noindex": "false",
+    "facets": {
+      "stage": [
+        "refining"
+      ],
+      "format": [
+        "framework"
+      ]
+    }
+  },
+  {
+    "slug": "answer-summary",
+    "title": "Answer summary",
+    "description": "Give readers a direct, qualified answer that remains useful when quoted outside the full article.",
+    "category": "publishing",
+    "type": "Pattern",
+    "bestFor": "Clear explanations and reference pages",
+    "pricing": "Free guide",
+    "body": "## Write a self-contained answer\nName the subject and answer the question directly before introducing supporting detail. Include the condition that most changes the answer. A reader encountering this paragraph on its own should understand both the recommendation and its scope.\n\n## Preserve the qualification\nAvoid shortening a careful explanation into an absolute claim. Put important exceptions beside the answer instead of hiding them at the bottom of the page. Link to the relevant evidence and make the longer explanation easy to find.\n\n## Check against the article\nRead the summary after the final edit. It should agree with the examples, sources, and conclusion. Clear summaries help readers navigate and reuse information; they do not guarantee inclusion or citation in an AI answer.",
+    "sources": [
+      "https://developers.google.com/search/docs/appearance/ai-features"
+    ],
+    "snapshot": "2026-10-25",
+    "draft": "false",
+    "tags": [
+      "publishing",
+      "pattern"
+    ],
+    "facts": [
+      {
+        "label": "Format",
+        "value": "Pattern"
+      },
+      {
+        "label": "Made by",
+        "value": "Harbor Notes · sample publication"
+      }
+    ],
+    "website": "https://developers.google.com/search/docs/appearance/ai-features",
+    "websiteLabel": "Read the source",
+    "noindex": "false",
+    "facets": {
+      "stage": [
+        "ready"
+      ],
+      "format": [
+        "framework"
+      ]
+    }
+  },
+  {
+    "slug": "useful-next-step",
+    "title": "Useful next step",
+    "description": "End with an action that follows naturally from what the reader just learned.",
+    "category": "planning",
+    "type": "Prompt",
+    "bestFor": "Connecting content to action",
+    "pricing": "Free guide",
+    "body": "## Continue the reader's task\nChoose a next step that makes sense after the article's main answer. A checklist may help someone apply a process; a related comparison may help them choose a tool; a contact form may be appropriate when they need hands-on assistance.\n\n## Describe the exchange clearly\nTell the reader what they will receive and what information they must provide. Keep the action label specific. If the resource requires an email address, explain the expected follow-up near the form so the decision is informed.\n\n## Evaluate the whole experience\nTest the destination, confirmation, and delivery as well as the button itself. A persuasive ending that leads to a broken or surprising flow does not complete the reader's job. Improve the friction you actually observe before adding more prompts.",
+    "sources": [
+      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    ],
+    "snapshot": "2026-10-25",
+    "draft": "false",
+    "tags": [
+      "planning",
+      "prompt"
+    ],
+    "facts": [
+      {
+        "label": "Format",
+        "value": "Prompt"
+      },
+      {
+        "label": "Made by",
+        "value": "Harbor Notes · sample publication"
+      }
+    ],
+    "website": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+    "websiteLabel": "Read the source",
+    "noindex": "false",
+    "facets": {
+      "stage": [
+        "starting"
+      ],
+      "format": [
+        "framework"
+      ]
+    }
+  }
+]

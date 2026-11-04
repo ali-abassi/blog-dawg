@@ -1,0 +1,13 @@
+import { headTags, titleWithSite } from "./head.js";
+import { baseHead, footerLinks, ogFile, ogImage, shell } from "./pagebits.js";
+import { canonicalPath, pagePath } from "./urls.js";
+import { escapeAttr as attr } from "./util.js";
+import type { Site } from "./site.js";
+
+export function renderSearchPage(site: Site): { path: string; html: string }[] {
+  if (!site.config.directories?.some(directory => directory.search !== "off" && directory.searchProvider === "pagefind")) return [];
+  const config = site.config, path = canonicalPath(config, pagePath(config, "search")), asset = (file: string): string => `${config.basePath}/${file}`;
+  const head = headTags(config, baseHead(config, { title: titleWithSite("Search", config.siteName), description: "Find articles and directory listings by name, topic or useful detail.", canonical: `${config.origin}${path}`, type: "website", published: "", modified: "", image: ogImage(config, ogFile("home", "blog"), config.siteName), jsonLd: [], noindex: true, paged: false, iconHref: config.brand.logo })) + `<link rel="canonical" href="${attr(`${config.origin}${path}`)}"><link rel="stylesheet" href="${attr(asset("directory.css"))}">`;
+  const main = `<section class="bk-directory" data-directory-index="" data-search-provider="pagefind" data-pagefind-path="${attr(asset("pagefind/"))}" data-family="" data-category="" data-letter="" data-collection="" data-page-size="12" data-singular="result" data-plural="results"><header class="bk-directory-head"><h1>Search</h1><p class="bk-dek">Find an article or explore the directory.</p></header><form class="bk-directory-search" role="search" hidden><label for="directory-search">What are you looking for?</label><div class="bk-directory-query"><input id="directory-search" type="search" placeholder="Search names, topics or details…" autocomplete="off" maxlength="200"><button type="reset">Clear all</button></div><div class="bk-directory-active" data-directory-active hidden aria-label="Active filters"></div></form><p class="bk-directory-status" role="status" aria-live="polite">Enter a name or topic to search.</p><div data-directory-static></div><div data-directory-results hidden><ul class="bk-directory-grid"></ul><button type="button" data-directory-more hidden>Show more results</button></div><noscript><p>Search needs JavaScript. You can browse the <a href="${attr(canonicalPath(config, pagePath(config, "/")))}">articles and directories</a> instead.</p></noscript></section><script src="${attr(asset("directory.js"))}" defer></script>`;
+  return [{ path, html: shell(config, site.root, "search.html", head, main, footerLinks(site), true) }];
+}

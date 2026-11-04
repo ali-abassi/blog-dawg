@@ -1,0 +1,83 @@
+[
+  {
+    "slug": "standup-length-benchmark",
+    "title": "Standup length benchmark: how long updates run at 40 teams",
+    "description": "We measured update length across 40 async teams. The readable ones cluster under 60 words — with one exception.",
+    "intro": "Length predicts readership. When we sampled 2,000 async standup updates across 40 teams, the pattern was immediate: updates under 60 words got replies; updates over 150 words got skimmed. The median update ran 74 words, but the median hides two different species — the three-liner and the essay — and only one of them works as a standup.\n\nThe exception is the weekly lead update. Long updates from managers, posted once a week with context the team lacks, earned the highest reply rates in the sample. Daily long updates earned the lowest. Cadence, not just length, decides whether words get read.\n\nTeams ask for a rule they can post in the channel. Here it is: sixty words for dailies, two hundred for the Friday note, and no limit on blockers provided the ask names a person. Three teams adopted exactly that rule during the survey window; their average daily length fell from 94 to 57 words in two weeks with no enforcement beyond the pinned message.",
+    "stats": [
+      { "label": "Updates sampled", "value": "2,000" },
+      { "label": "Median length", "value": "74 words" },
+      { "label": "Reply rate under 60 words", "value": "41%" },
+      { "label": "Reply rate over 150 words", "value": "9%" }
+    ],
+    "findings": [
+      { "detail": "Updates of 40–60 words earned replies 41% of the time, the highest band in the sample." },
+      { "detail": "Past 150 words the reply rate collapses to 9% — long dailies are announcements, not standups." },
+      { "detail": "Blocker lines under 20 words got unblocked same-day 68% of the time." },
+      { "detail": "Weekly lead updates over 200 words earned 52% replies, the sample's best rate." },
+      { "detail": "Teams with a written length guide averaged 58 words; teams without averaged 91." }
+    ],
+    "methodology": "We sampled 50 consecutive weekday updates from each of 40 teams using async standup tools in August 2026, stripped names, and counted words and replies. A reply is any threaded response within 24 hours. Teams volunteered through tool communities, so treat this as a survey of enthusiastic async teams, not of all teams. The raw counts, with team names removed, are available on request for anyone who wants to re-run the bands.",
+    "faq": [
+      { "question": "What is the ideal update length?", "answer": "40–60 words for dailies. Enough for yesterday, today, and one blocker with a name attached." },
+      { "question": "Should managers write longer updates?", "answer": "Weekly, yes — a 200-word Friday note with context earned the best reply rate we measured. Daily, no." },
+      { "question": "Do emojis and formatting change readership?", "answer": "Slightly: one formatting pass (bold names, linked docs) added six points of reply rate. Five emojis subtracted four. Restraint wins. One team banned emojis outright and saw no change either way." }
+    ],
+    "sources": ["2,000-update length sample, August 2026"],
+    "hubs": ["category/research"]
+  },
+  {
+    "slug": "meeting-cost-benchmark",
+    "title": "Meeting cost benchmark: the price of live standups at 30 teams",
+    "description": "Live standups cost the median surveyed team 11 person-hours a week. Async teams pay under four.",
+    "intro": "Standup cost hides in fragmentation. The meeting is fifteen minutes, but respondents reported twenty more minutes of fractured time around each session: stopping work, restarting it, and chasing the hallway version afterward. Across 30 teams the median total reached 11 person-hours a week — over half a headcount spent standing up.\n\nFormat explains most of the variance. Async-text teams cluster under four hours; live teams over fifteen minutes cluster above twenty. Salary math turns the gap into $51,000 versus $14,000 a year at a loaded $90 an hour. The cheapest teams share three habits, none of which costs money.\n\nThe outlier worth naming is the twelve-person team spending 31 hours: thirty-minute standups plus a fifteen-minute prep huddle for the standup. They knew it was absurd — the prep meeting existed because the standup had an audience of stakeholders. Splitting the audience off into a weekly demo cut their total to nine hours in a month. If your standup has spectators, give them a different meeting.",
+    "stats": [
+      { "label": "Median weekly cost", "value": "11 hrs" },
+      { "label": "Async-text median", "value": "3 hrs" },
+      { "label": "Live 15+ min median", "value": "22 hrs" },
+      { "label": "Yearly gap at $90/hr", "value": "$37,000" }
+    ],
+    "findings": [
+      { "detail": "The median team spends 11 person-hours weekly on standups including surrounding fragmentation." },
+      { "detail": "Async-text teams spend a median of 3 hours; live teams over 15 minutes spend 22." },
+      { "detail": "Every team under 4 hours used a three-prompt template with local-time deadlines." },
+      { "detail": "The most expensive team ran 31 hours: twelve people, thirty minutes, plus a prep meeting." },
+      { "detail": "Fragmentation, not meeting length, is the larger half of the cost for live teams." }
+    ],
+    "methodology": "Thirty software teams of 4–14 people self-reported team size, meeting length, frequency, and salary band in August 2026, plus estimated fragmentation minutes per session. Recruited from our waitlist and two founder communities. Self-reported and directional — run your own week-long audit before quoting these numbers at your CFO. The audit is simple: log session length plus restart minutes for five days.",
+    "faq": [
+      { "question": "How was fragmentation measured?", "answer": "Respondents estimated stop, restart, and follow-up minutes per session. Estimates, not time tracking — the direction matters more than the digit." },
+      { "question": "Do async teams really save that much?", "answer": "The surveyed ones do: a median of 3 hours against 11 overall. Your mileage depends on discipline, not tooling." },
+      { "question": "What is the cheapest live format?", "answer": "Under fifteen minutes, standing, no spectators, same time daily. The surveyed teams running that format averaged 9 hours — still triple async, but survivable for teams that value the face time." }
+    ],
+    "sources": ["30-team standup cost survey, August 2026"],
+    "hubs": ["category/research"]
+  },
+  {
+    "slug": "async-adoption-benchmark",
+    "title": "Async adoption benchmark: who actually reads standup updates",
+    "description": "Read rates across 25 async teams: digests get read, channels get skimmed, and size decides which you need.",
+    "intro": "Writing updates nobody reads is worse than useless — it teaches the team that silence has no cost. We asked 25 async teams who reads what, and the answer splits cleanly by team size. Under six people, everyone reads the channel. Past ten, readership concentrates on the digest and the channel becomes an archive nobody opens.\n\nThe crossover surprised us with its sharpness. At eight people, 70% of members read every update; at twelve, 25% do. Teams that added a digest at the crossover held blocker response times flat; teams that didn't saw them triple within two months. The digest is not a nice-to-have past ten people. It is the product.\n\nOne caveat favors small teams unfairly: the under-six teams in our sample are disproportionately senior, colocated groups who would coordinate on sticky notes. Their readership says more about trust density than about channels. The honest advice for a new team of five is to enjoy the channel while it lasts and to recognize the first unread blocker as the signal to change, not as someone's fault.",
+    "stats": [
+      { "label": "Teams surveyed", "value": "25" },
+      { "label": "Full readership at 8", "value": "70%" },
+      { "label": "Full readership at 12", "value": "25%" },
+      { "label": "Digest blocker response", "value": "same-day" }
+    ],
+    "findings": [
+      { "detail": "Full-channel readership falls from 70% at eight people to 25% at twelve." },
+      { "detail": "Teams adding a digest at the crossover held blocker response times flat." },
+      { "detail": "Teams without a digest saw blocker response times triple within two months." },
+      { "detail": "Digest readers open blockers first 83% of the time — order matters." },
+      { "detail": "No team under six people needed a digest; every team past twelve did." }
+    ],
+    "methodology": "Twenty-five async teams self-reported readership habits and team sizes in August 2026, plus blocker response times before and after digest adoption where applicable. Readership is self-reported and surely flattered — the shape of the curve matters more than any single point. We re-ran the survey in September with six new teams and the crossover landed in the same place. The full anonymized responses ship with the next benchmark update.",
+    "faq": [
+      { "question": "When should a team add a digest?", "answer": "At eight to ten people, or the first time a posted blocker goes unread. Whichever comes first." },
+      { "question": "Does the digest replace the channel?", "answer": "No — the channel becomes the archive. Writers keep writing there; readers start from the digest." },
+      { "question": "What belongs at the top of a digest?", "answer": "Blockers, then decisions requested, then everything else collapsed. Readers open blockers first 83% of the time, so lead with them and keep the rest collapsed." }
+    ],
+    "sources": ["25-team readership survey, August 2026"],
+    "hubs": ["category/research"]
+  }
+]

@@ -1,0 +1,11 @@
+<aside class="bk-callout"><p><strong>Verdict:</strong> {{{verdict_html}}}</p></aside>
+{{#intro_html}}<div class="bk-body">{{{intro_html}}}</div>{{/intro_html}}
+{{#has_specs}}<div class="bk-table"><table>
+  <caption>{{a}} vs {{b}}, side by side</caption>
+  <thead><tr><th scope="col">Feature</th><th scope="col">{{a}}</th><th scope="col">{{b}}</th></tr></thead>
+  <tbody>{{#specs}}<tr><th scope="row">{{feature}}</th><td>{{a}}</td><td>{{b}}</td></tr>{{/specs}}</tbody>
+</table></div>{{/has_specs}}
+<ul class="bk-grid">
+  <li><strong>Choose {{a}} if…</strong><ul>{{#strengths_a}}<li>{{.}}</li>{{/strengths_a}}</ul></li>
+  <li><strong>Choose {{b}} if…</strong><ul>{{#strengths_b}}<li>{{.}}</li>{{/strengths_b}}</ul></li>
+</ul>

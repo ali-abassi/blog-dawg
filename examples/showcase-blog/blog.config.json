@@ -1,0 +1,203 @@
+{
+  "siteName": "Harbor Notes",
+  "theme": "studio",
+  "headline": "Good ideas, well told.",
+  "origin": "https://harbornotes.example",
+  "basePath": "/blog",
+  "description": "A field guide to thoughtful content. Practical ideas for making work people want to read, save, and share.",
+  "publisher": {
+    "type": "Organization",
+    "name": "Harbor Notes",
+    "logo": "/blog/logo.svg"
+  },
+  "nav": {
+    "homeLabel": "Home",
+    "homeUrl": "/blog/",
+    "links": [
+      {
+        "label": "Writing",
+        "href": "/blog/category/writing/"
+      },
+      {
+        "label": "About",
+        "href": "/blog/about/"
+      },
+      {
+        "label": "Directory",
+        "href": "/blog/practices/"
+      }
+    ]
+  },
+  "brand": {
+    "logo": "/blog/logo.svg"
+  },
+  "hubs": [
+    {
+      "key": "category/writing",
+      "name": "Writing that earns attention",
+      "blurb": "Clear questions, useful evidence, and articles with something worth remembering.",
+      "published": true
+    },
+    {
+      "key": "category/field-notes",
+      "name": "Field notes from the editing desk",
+      "blurb": "New observations from our editorial practice will appear here.",
+      "published": true
+    }
+  ],
+  "authors": [
+    {
+      "id": "editors",
+      "name": "Harbor Notes editors",
+      "role": "The editorial desk",
+      "avatar": "/blog/avatar.svg",
+      "bio": "A fictional editorial team created to demonstrate Blog Dawg. These original sample guides explain practical writing and publishing methods; they do not claim a real client history or measured marketing results."
+    }
+  ],
+  "footerNote": "Harbor Notes is a fictional sample publication. Opt-ins in this preview stay on this computer; no subscription or email is sent.",
+  "article": {
+    "contents": true,
+    "infographicPosition": "after-intro"
+  },
+  "families": [
+    {
+      "name": "resources",
+      "urlPattern": "resources/{slug}",
+      "template": "family-directory.html",
+      "titleCompose": "{title}",
+      "descriptionCompose": "{description}",
+      "minimums": {
+        "minWords": 80,
+        "minExamples": 0,
+        "uniqueDataRatio": 0
+      }
+    },
+    {
+      "name": "practices",
+      "urlPattern": "practices/{slug}",
+      "template": "family-directory.html",
+      "titleCompose": "{title}",
+      "descriptionCompose": "{description}",
+      "minimums": {
+        "minWords": 80,
+        "minExamples": 0,
+        "uniqueDataRatio": 0
+      }
+    }
+  ],
+  "directories": [
+    {
+      "family": "resources",
+      "title": "The publishing library",
+      "description": "Practical frameworks for better articles. Find a starting point, build your evidence, and make the final edit count.",
+      "categories": [
+        {
+          "slug": "planning",
+          "name": "Planning",
+          "description": "Turn a promising topic into a focused article with a useful next step."
+        },
+        {
+          "slug": "research",
+          "name": "Research",
+          "description": "Find the evidence, compare it fairly, and keep it current."
+        },
+        {
+          "slug": "publishing",
+          "name": "Publishing",
+          "description": "Help readers understand, trust, and act on your work."
+        }
+      ],
+      "pageSize": 6,
+      "labels": {
+        "singular": "resource",
+        "plural": "resources"
+      },
+      "searchProvider": "pagefind",
+      "facets": [
+        {
+          "key": "stage",
+          "label": "Writing stage",
+          "type": "enum",
+          "values": [
+            {
+              "slug": "starting",
+              "label": "Getting started"
+            },
+            {
+              "slug": "refining",
+              "label": "Refining a draft"
+            },
+            {
+              "slug": "ready",
+              "label": "Ready to publish"
+            }
+          ]
+        },
+        {
+          "key": "format",
+          "label": "Format",
+          "type": "multi",
+          "values": [
+            {
+              "slug": "checklist",
+              "label": "Checklist"
+            },
+            {
+              "slug": "framework",
+              "label": "Framework"
+            }
+          ]
+        }
+      ],
+      "collections": [
+        {
+          "slug": "publishing-essentials",
+          "title": "Publishing essentials",
+          "description": "A focused collection for the final review before an article goes live.",
+          "intro": "Start with a clear promise, verify the evidence, and review the next step. These resources help you make the final publishing decision with confidence.",
+          "filters": {
+            "category": "publishing"
+          }
+        }
+      ]
+    },
+    {
+      "family": "practices",
+      "title": "Vancouver practice directory",
+      "description": "An example local directory for finding a practice by its services, location, and the way it welcomes new clients. All listings here are fictional demonstrations.",
+      "pageSize": 12,
+      "labels": {
+        "singular": "practice",
+        "plural": "practices"
+      },
+      "search": "off",
+      "categories": [
+        {
+          "slug": "dental",
+          "name": "Dentists",
+          "description": "Example dental listings showing services, access details, and appointment links."
+        },
+        {
+          "slug": "legal",
+          "name": "Law firms",
+          "description": "Example law-firm listings showing practice areas, office contacts, and consultation links."
+        }
+      ],
+      "collections": [
+        {
+          "slug": "vancouver-offices",
+          "title": "Practices with a Vancouver office",
+          "description": "Fictional local listings with an office in Vancouver, British Columbia.",
+          "intro": "Compare services, office access, and direct contact details before following up with a practice. These sample listings demonstrate how an authored local collection can help visitors choose their next step.",
+          "filters": {
+            "location": {
+              "country": "Canada",
+              "region": "British Columbia",
+              "city": "Vancouver"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

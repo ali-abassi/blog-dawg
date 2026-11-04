@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "planning",
+    "name": "Planning",
+    "description": "Turn a promising topic into a focused article with a useful next step."
+  },
+  {
+    "slug": "research",
+    "name": "Research",
+    "description": "Find the evidence, compare it fairly, and keep it current."
+  },
+  {
+    "slug": "publishing",
+    "name": "Publishing",
+    "description": "Help readers understand, trust, and act on your work."
+  }
+]

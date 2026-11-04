@@ -1,0 +1,19 @@
+{
+  "siteName": "Failing",
+  "origin": "https://failing.test",
+  "basePath": "/blog",
+  "description": "A fixture that fails gates on purpose.",
+  "publisher": { "type": "Organization", "name": "Failing" },
+  "nav": { "homeLabel": "Failing", "homeUrl": "/" },
+  "brand": {},
+  "hubs": [
+    { "key": "category/news", "name": "News", "blurb": "News that fails gates.", "published": true }
+  ],
+  "authors": [
+    { "id": "ann", "name": "Ann", "bio": "Ann breaks things on purpose." }
+  ],
+  "templates": {
+    "essay": { "minWords": 20, "minExamples": 0, "uniqueDataRatio": 0.4 },
+    "comparison": { "minWords": 20, "minExamples": 0, "uniqueDataRatio": 0.4 }
+  }
+}

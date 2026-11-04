@@ -1,0 +1,156 @@
+[
+  {
+    "slug": "harbor-dental-example",
+    "title": "Harbor Dental",
+    "description": "Fictional example: a neighborhood dental practice with clear appointment options, access information, and a useful first-visit overview.",
+    "kind": "business",
+    "type": "Dental practice",
+    "category": "dental",
+    "phone": "+1 604 555 0142",
+    "email": "hello@harbor-dental.example",
+    "website": "https://example.com/dental",
+    "bookingUrl": "https://example.com/dental/appointments",
+    "bookingLabel": "Book a visit",
+    "bestFor": "Families and new patients",
+    "body": "## A clearer first visit\nThis is a fictional practice created to demonstrate a local directory listing. The name, contacts, schedule, services, and accessibility details are sample content. They are not a recommendation, a verified provider, or a place to seek care.\n\nA real listing can explain how a new patient gets started, what information the practice requests, and how to reach the team with questions. Keep practical information in the page itself so the visitor does not need to search through several outside sites to find a phone number or location.\n\n## What belongs in this overview\nDescribe the practice in the owner's own terms and verify specific services against its official website. Keep medical advice out of the listing. Link directly to the practice for current appointment availability, fees, and any eligibility requirements. Use the source section and review date to make maintenance visible.",
+    "services": [
+      "General dentistry",
+      "Preventive care",
+      "Restorative dentistry",
+      "New-patient appointments"
+    ],
+    "serviceAreas": [
+      "Vancouver",
+      "Kitsilano"
+    ],
+    "languages": [
+      "English",
+      "French"
+    ],
+    "accessibility": [
+      "Step-free entrance",
+      "Accessible washroom"
+    ],
+    "hours": [
+      {
+        "label": "Monday\u2013Thursday",
+        "value": "8:00 am\u20135:00 pm"
+      },
+      {
+        "label": "Friday",
+        "value": "8:00 am\u20133:00 pm"
+      },
+      {
+        "label": "Weekend",
+        "value": "Closed"
+      }
+    ],
+    "locations": [
+      {
+        "label": "Kitsilano office \u00b7 sample",
+        "street": "100 Example Street",
+        "locality": "Vancouver",
+        "region": "British Columbia",
+        "postalCode": "V0V 0V0",
+        "country": "Canada",
+        "mapUrl": "https://www.google.com/maps/search/?api=1&query=Vancouver%20BC"
+      }
+    ],
+    "facts": [
+      {
+        "label": "Listing status",
+        "value": "Fictional demonstration"
+      },
+      {
+        "label": "New patients",
+        "value": "Example appointment flow"
+      }
+    ],
+    "sources": [
+      "https://example.com/"
+    ],
+    "snapshot": "2026-10-25",
+    "draft": false
+  },
+  {
+    "slug": "cedar-coast-law-example",
+    "title": "Cedar & Coast Law",
+    "description": "Fictional example: a local law firm listing with practice areas, two offices, direct contact details, and a consultation request.",
+    "kind": "business",
+    "type": "Law firm",
+    "category": "legal",
+    "phone": "+1 604 555 0168",
+    "email": "contact@cedar-coast.example",
+    "website": "https://example.com/law",
+    "bookingUrl": "https://example.com/law/consultation",
+    "bookingLabel": "Request a consultation",
+    "bestFor": "Local individuals and small businesses",
+    "body": "## Understand the fit before calling\nThis fictional firm demonstrates how a directory can help someone compare a professional service. Its name, offices, hours, languages, and practice areas are illustrative. The listing offers no legal advice and does not represent a real firm or a verified referral.\n\nThe useful work of a professional profile is practical: explain which matters the team says it handles, where it meets clients, and how an initial conversation is arranged. Leave unsupported claims about success rates, expertise, or client satisfaction out of the page.\n\n## Keep credentials verifiable\nA real owner can add official registration links, named professionals, accessibility details, and a clear contact route. Check those details against authoritative sources, record when they were checked, and give the owner a way to report a correction. Describe fees only when the source states them; never infer a price or promise an outcome.",
+    "services": [
+      "Business agreements",
+      "Estate planning",
+      "Residential conveyancing"
+    ],
+    "serviceAreas": [
+      "Vancouver",
+      "North Vancouver"
+    ],
+    "languages": [
+      "English",
+      "Mandarin"
+    ],
+    "hours": [
+      {
+        "label": "Monday\u2013Friday",
+        "value": "9:00 am\u20135:00 pm"
+      },
+      {
+        "label": "Saturday",
+        "value": "By appointment"
+      },
+      {
+        "label": "Sunday",
+        "value": "Closed"
+      }
+    ],
+    "locations": [
+      {
+        "label": "Downtown office \u00b7 sample",
+        "street": "200 Example Avenue",
+        "locality": "Vancouver",
+        "region": "British Columbia",
+        "country": "Canada",
+        "phone": "+1 604 555 0168"
+      },
+      {
+        "label": "North Shore office \u00b7 sample",
+        "street": "300 Sample Road",
+        "locality": "North Vancouver",
+        "region": "British Columbia",
+        "country": "Canada",
+        "phone": "+1 604 555 0186"
+      }
+    ],
+    "facts": [
+      {
+        "label": "Listing status",
+        "value": "Fictional demonstration"
+      },
+      {
+        "label": "Meeting format",
+        "value": "In person or video"
+      }
+    ],
+    "profiles": [
+      {
+        "label": "Example professional profile",
+        "href": "https://example.com/professional-profile"
+      }
+    ],
+    "sources": [
+      "https://example.com/"
+    ],
+    "snapshot": "2026-10-25",
+    "draft": false
+  }
+]

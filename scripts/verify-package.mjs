@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const tarball = resolve(process.argv[2] || "");
+assert(tarball.endsWith(".tgz") && existsSync(tarball), "Pass the packed Blog Dawg .tgz");
+const consumer = mkdtempSync(join(tmpdir(), "blogdawg-consumer-"));
+writeFileSync(join(consumer, "package.json"), JSON.stringify({ name: "blogdawg-consumer-proof", private: true }));
+execFileSync("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", "--save-dev", tarball], { cwd: consumer, stdio: "pipe" });
+const cli = join(consumer, "node_modules/@aliabassi/blogdawg/dist/cli.js");
+const results = [];
+function run(args, expected = 0) {
+  const child = spawnSync(process.execPath, [cli, "--json", ...args], { cwd: consumer, encoding: "utf8", maxBuffer: 8e6 });
+  const data = JSON.parse(child.stdout);
+  assert.equal(child.status, expected, JSON.stringify({ args, response: data, stderr: child.stderr }));
+  assert.equal(data.ok, expected === 0);
+  results.push({ command: args.slice(0, 3).join(" "), exit: child.status });
+  return data.data;
+}
+for (const alias of ["blogdawg"]) {
+  const help = JSON.parse(execFileSync("npm", ["exec", "--no", "--", alias, "help", "--json"], { cwd: consumer, encoding: "utf8" }));
+  assert.equal(help.ok, true);
+  assert(help.data.commands.includes("init"));
+  results.push({ command: `${alias} help`, exit: 0 });
+}
+for (const topic of ["", "agent", "integration", "config", "seo", "security", "performance", "compare", "ai-performance", "sources", "seo-inspect"]) {
+  const help = run(topic ? ["help", topic] : ["help"]);
+  assert(help.text.length > 100);
+}
+run(["toString"], 2);
+run(["help", "constructor"], 2);
+run(["init", "blog", "--site", 'Agent "Proof"', "--origin", "https://publisher.example", "--base-path", "/journal", "--theme", "guide"]);
+const root = ["--root", "blog"];
+assert.equal(run(["config", "get", "site", ...root]).value.siteName, 'Agent "Proof"');
+run(["config", "set", "site", "brand.accent", '"#255c72"', ...root]);
+run(["new", "post", "--title", "A repeatable publishing review", "--slug", "review", "--author", "team", "--hub", "category/guides", ...root]);
+const source = readFileSync(join(repo, "examples/showcase-blog/content/posts/publishing-checklist.md"), "utf8");
+const body = source.slice(source.indexOf("\n---", 4) + 4).trim().replace(/\/blog\/(?:useful-article|shareable-diagram)\//g, "https://developers.google.com/search/docs/fundamentals/seo-starter-guide");
+writeFileSync(join(consumer, "body.md"), body);
+run(["post", "update", "review", "--body-file", "body.md", "--description", "A practical review of promises, evidence, readable pages and useful next steps.", "--draft", "false", ...root]);
+assert(run(["post", "get", "review", ...root]).body.includes("publishing checklist"));
+assert(run(["file", "get", "author", "team", ...root]).content.includes("Agent"));
+run(["check", ...root]);
+mkdirSync(join(consumer, "dist"));
+writeFileSync(join(consumer, "dist/host-asset.txt"), "Keep the host application");
+run(["build", "--out", "dist", ...root]);
+const html = readFileSync(join(consumer, "dist/journal/review/index.html"), "utf8");
+assert(html.includes('https://publisher.example/journal/review/'));
+assert(html.includes("Download PDF") && html.includes("data-listen"));
+assert(readFileSync(join(consumer, "dist/journal/downloads/review.pdf"), "utf8").startsWith("%PDF-"));
+run(["post", "update", "review", "--draft", "true", ...root]);
+run(["build", "--out", "dist", ...root]);
+assert(!existsSync(join(consumer, "dist/journal/review/index.html")), "Unpublished HTML remained");
+assert(!existsSync(join(consumer, "dist/journal/downloads/review.pdf")), "Unpublished PDF remained");
+assert.equal(readFileSync(join(consumer, "dist/host-asset.txt"), "utf8"), "Keep the host application");
+run(["directory", "init", "tools", "--title", "Useful tools", "--description", "Reviewed publishing resources", ...root]);
+const entries = JSON.parse(readFileSync(join(repo, "examples/showcase-blog/content/data/resources.json"), "utf8")).slice(0, 2).map(({ category, facets, ...entry }) => entry);
+writeFileSync(join(consumer, "tools.json"), JSON.stringify(entries));
+run(["directory", "import", "tools", "--from", "tools.json", ...root]);
+assert(run(["directory", "routes", "tools", ...root]).noindex > 0);
+assert.equal(run(["sources", "check", "tools", "--dry-run", ...root]).networkRequests, 0);
+const comparison = run(["compare", "tools", "--items", entries.map(entry => entry.slug).join(","), "--out", join(consumer, "comparison.md"), ...root]);
+assert(comparison.title.includes(" vs ") && !/^# /m.test(comparison.markdown));
+writeFileSync(join(consumer, "ai.csv"), "Top pages,Impressions\nhttps://publisher.example/journal/review/,25\n");
+assert.equal(run(["ai-performance", "--file", "ai.csv", "--dimension", "page", ...root]).rows[0].impressions, 25);
+run(["seo", "inspect", "--limit", "0", ...root], 2);
+run(["config", "set", "site", "directories[0].searchProvider", '"pagefind"', ...root]);
+run(["build", "--out", "dist", ...root]);
+assert(readFileSync(join(consumer, "dist/journal/llms.txt"), "utf8").includes("Sitemap:"));
+assert(!JSON.parse(readFileSync(join(consumer, "dist/journal/search.json"), "utf8")).some(row => row.url.includes("/tools/")));
+const guarded = run(["cloudflare", "init", "--out", "dist", "--name", "consumer-protection", "--protect-content", "--dry-run", ...root]);
+assert.equal(guarded.contentProtection.generated, true); assert.equal(guarded.contentProtection.deployed, false);
+assert(!existsSync(join(consumer, "blog/wrangler.jsonc")));
+run(["cloudflare", "init", "--out", "dist", "--name", "consumer-protection", "--protect-content", ...root]);
+const config = JSON.parse(readFileSync(join(consumer, "blog/wrangler.jsonc"), "utf8"));
+assert.equal(config.assets.run_worker_first, true); assert.equal(config.ratelimits.length, 2);
+assert(readFileSync(join(consumer, "blog/wrangler.content-worker.mjs"), "utf8").includes("cf-connecting-ip"));
+run(["cloudflare", "init", "--out", "dist", "--name", "consumer-protection", ...root], 1);
+const result = { passed: true, consumer, cli, commands: results.length, results };
+if (process.argv[3]) writeFileSync(resolve(process.argv[3]), `${JSON.stringify(result, null, 2)}\n`);
+process.stdout.write(`${JSON.stringify(result)}\n`);

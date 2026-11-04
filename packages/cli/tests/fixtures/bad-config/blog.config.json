@@ -1,0 +1,7 @@
+{
+  "siteName": "Bad",
+  "origin": "https://bad.test",
+  "basePath": "/blog",
+  "description": "Bad config.",
+  "bogus": true
+}

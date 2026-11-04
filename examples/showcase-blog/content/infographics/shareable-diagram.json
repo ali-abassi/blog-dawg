@@ -1,0 +1,29 @@
+{
+  "title": "Make a diagram worth saving",
+  "subtitle": "A practical field guide from Harbor Notes",
+  "items": [
+    {
+      "title": "Choose the relationship to explain",
+      "body": "Choose a sequence, comparison, or checklist that matches the question."
+    },
+    {
+      "title": "Preserve the important context",
+      "body": "Preserve the article\u2019s qualifications and supporting sources."
+    },
+    {
+      "title": "Design for the place it will be read",
+      "body": "Recompose the layout for a phone feed rather than cropping the same image."
+    },
+    {
+      "title": "Use restraint to create hierarchy",
+      "body": "Use whitespace and a clear type hierarchy before adding decoration."
+    },
+    {
+      "title": "Check the image outside the editor",
+      "body": "Open the exported image and read every label at its actual display size."
+    }
+  ],
+  "sources": [
+    "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  ]
+}

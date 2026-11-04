@@ -1,0 +1,15 @@
+[
+  {
+    "slug": "claims-without-sources",
+    "a": "Claims",
+    "b": "Evidence",
+    "verdict": "Evidence wins, but this row cites none.",
+    "verdict_short": "unsourced statistics demo",
+    "description": "A comparison row with statistics and no sources list.",
+    "intro": "Conversion rose 12% after the change and costs fell $400 a month. Both numbers lack sources, which is exactly what the provenance gate exists to catch in generated rows.",
+    "specs": [{ "feature": "Proof", "a": "None", "b": "All of it" }],
+    "strengths_a": ["speed"],
+    "strengths_b": ["trust"],
+    "hubs": ["category/news"]
+  }
+]

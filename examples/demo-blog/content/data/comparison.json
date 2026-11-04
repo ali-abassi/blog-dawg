@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "tidepool-vs-morningpage",
+    "a": "Tidepool",
+    "b": "Morningpage",
+    "verdict": "Tidepool wins for teams that want standups to stay standups: three prompts, local-time deadlines, and digests that lead with blockers. Morningpage is the better journal — its long-form prompts and streaks serve personal reflection, not team coordination. Pick Tidepool when the reader is your team; pick Morningpage when the reader is you.",
+    "verdict_short": "team updates vs personal journaling",
+    "description": "Tidepool vs Morningpage: an async standup tool against a journaling app, compared on prompts, deadlines, and team fit.",
+    "intro": "Morningpage asks how your morning went; Tidepool asks what shipped. That difference sounds small until a team of eight depends on it daily. Morningpage's strength is reflection: generous prompts, no deadlines, streaks that reward showing up for yourself. Its weakness as a standup tool is the same list. Nobody's update is due, nobody's blocker is flagged, and the manager reading at midnight gets essays instead of signal.\n\nTidepool inverts every one of those choices. Updates are due by 10:00 local time, prompts cap at three lines, and the digest puts blockers above everything else. The tradeoff is real: Morningpage is calmer to write in, and teams that hate process will prefer opening it. But standups are coordination, and coordination needs deadlines more than it needs ambiance.\n\nMigration between the two is common in one direction. Teams tell us they start in Morningpage for the calm, then move when the third missed blocker costs a sprint. We have never heard of a team moving the other way except to quit standups entirely — which, for a team of two, is a legitimate choice this comparison will not talk you out of.",
+    "specs": [
+      { "feature": "Prompt style", "a": "Three fixed questions", "b": "Open journaling prompts" },
+      { "feature": "Deadlines", "a": "Local-time daily cutoff", "b": "None; streaks only" },
+      { "feature": "Blocker flagging", "a": "First-class, digest-leading", "b": "Manual, in prose" },
+      { "feature": "Reading view", "a": "Blocker-first digest", "b": "Chronological journal" },
+      { "feature": "Best team size", "a": "4–30 people", "b": "1 person" },
+      { "feature": "Free tier", "a": "Teams under ten", "b": "30-day trial" }
+    ],
+    "strengths_a": ["deadlines your team will actually keep", "digests that surface blockers first", "threads that keep replies attached"],
+    "strengths_b": ["calmer writing experience", "streaks for personal habit", "deeper individual reflection"],
+    "faq": [
+      { "question": "Can Morningpage work as a standup tool?", "answer": "For two or three people with strong habits, briefly. Past that, the missing deadlines and digest become the whole problem." },
+      { "question": "Is Tidepool affiliated with this comparison?", "answer": "Yes — Tidepool publishes this blog, and the verdict says so. The spec rows are verifiable on both sites." },
+      { "question": "What does switching cost?", "answer": "An afternoon: export nothing, invite the team, run one week in parallel. The template is three questions, so there is nothing to migrate except the habit." }
+    ],
+    "sources": ["morningpage.com pricing page", "tidepool.team changelog"],
+    "hubs": ["category/research"]
+  },
+  {
+    "slug": "tidepool-vs-huddleloop",
+    "a": "Tidepool",
+    "b": "Huddleloop",
+    "verdict": "Tidepool wins for async-first teams; Huddleloop wins for teams that still meet live and want the meeting recorded well. Huddleloop's live huddles with transcripts are genuinely good, but its async mode is a camera pointed at an empty room. Pick Tidepool when the meeting is the problem; pick Huddleloop when the meeting is the point. Both tools offer free tiers, so the cheapest test is one week in parallel with the same team.",
+    "verdict_short": "async updates vs live huddles",
+    "description": "Tidepool vs Huddleloop: async text standups against live video huddles, compared on cost, recall, and timezone fit.",
+    "intro": "Huddleloop believes standups should stay live and just get better recording: one-click huddles, automatic transcripts, action items extracted by machine. For a colocated team of five, that is arguably the right answer — nothing beats five minutes face to face. The trouble starts at the sixth timezone, the tenth teammate, and the third reschedule.\n\nTidepool assumes the live meeting is the cost to eliminate, not the experience to polish. Text updates take five minutes to write and fifteen to read across the whole team; Huddleloop's fifteen-minute huddle costs each attendee fifteen minutes plus the context switch at both ends. Transcripts help recall but nobody re-reads a transcript the way they skim a digest. The honest summary: Huddleloop optimizes the meeting, Tidepool deletes it.\n\nThere is a middle path teams keep discovering independently: daily async updates plus one live call a week. The async round handles status; the call handles the two conversations that needed faces. Teams running that hybrid report the lowest meeting hours in our survey and the highest satisfaction — structure daily, presence weekly.",
+    "specs": [
+      { "feature": "Primary mode", "a": "Async text", "b": "Live video huddles" },
+      { "feature": "Time per person daily", "a": "About 5 minutes", "b": "15–25 minutes" },
+      { "feature": "Timezone fit", "a": "Nine-plus zones tested", "b": "Three zones max" },
+      { "feature": "Recall", "a": "Searchable digest archive", "b": "Transcripts + clips" },
+      { "feature": "Action extraction", "a": "Blockers become issues", "b": "Machine-extracted tasks" },
+      { "feature": "Free tier", "a": "Teams under ten", "b": "5 huddles a month" }
+    ],
+    "strengths_a": ["fixed low time cost per person", "works across any timezone spread", "blockers route to issues automatically"],
+    "strengths_b": ["face time for colocated teams", "transcripts beat memory", "nothing to write"],
+    "faq": [
+      { "question": "Can a team use both?", "answer": "Yes — several teams run Tidepool daily and a Huddleloop call weekly for the conversations that need faces." },
+      { "question": "Is Tidepool affiliated with this comparison?", "answer": "Yes — Tidepool publishes this blog, and the verdict says so. Time estimates come from our 30-team survey." },
+      { "question": "Do transcripts replace written updates?", "answer": "For recall, mostly. For coordination, no — transcripts record what was said, while updates declare what happens next. The job is different." }
+    ],
+    "sources": ["30-team standup cost survey", "huddleloop.com pricing page"],
+    "hubs": ["category/research"]
+  },
+  {
+    "slug": "tidepool-vs-checkinly",
+    "a": "Tidepool",
+    "b": "Checkinly",
+    "verdict": "Tidepool wins for teams that outgrew chat-thread standups; Checkinly wins for teams that live in chat and want the lightest possible layer on top. Checkinly's bot posts the prompt and collects replies where people already are. Tidepool's digest, threads, and quiet mode earn their keep once the team passes six people or three timezones.",
+    "verdict_short": "dedicated tool vs chat bot",
+    "description": "Tidepool vs Checkinly: a dedicated async standup tool against a chat bot, compared on scale, reading, and price.",
+    "intro": "Checkinly is a bot that lives in your chat: every morning it posts the three questions, collects replies in a thread, and reminds the stragglers. For a small team already living in chat, it is nearly invisible — no new tab, no new habit, five dollars a head. The question is what happens as the team grows.\n\nWhat happens is the thread. At six people the morning thread is readable; at twelve it is a scrollback archaeology project, and blockers sink past the fold before standup ends. Tidepool's digest exists precisely for that moment: blockers first, decisions second, everything else collapsed. Checkinly also has no quiet mode, no per-person local deadlines, and no archive worth searching. The rule of thumb we give friends: bot under six people in one or two zones, dedicated tool above that.\n\nPrice comparisons undersell the difference. Checkinly costs five dollars a head; Tidepool is free under ten and flat after. But the real price is attention: the team that outgrows the thread pays in missed blockers, and one missed blocker costs more than a year of either tool. Buy for the team you will be in six months.",
+    "specs": [
+      { "feature": "Where updates live", "a": "Dedicated app + digest", "b": "Chat thread" },
+      { "feature": "Readable team size", "a": "Up to 30", "b": "Up to 6" },
+      { "feature": "Local deadlines", "a": "Per-person 10:00", "b": "One channel time" },
+      { "feature": "Quiet hours", "a": "Batched windows", "b": "None" },
+      { "feature": "Searchable archive", "a": "Yes, by blocker and person", "b": "Chat search only" },
+      { "feature": "Price", "a": "Free under ten", "b": "$5 per person" }
+    ],
+    "strengths_a": ["digest stays readable to thirty people", "quiet mode batches notifications", "archive answers what shipped when"],
+    "strengths_b": ["zero new habits to build", "cheapest paid option", "lives where chat already happens"],
+    "faq": [
+      { "question": "When should a team switch from a bot?", "answer": "When someone misses a blocker that was posted but unread. That is the digest's entire reason to exist." },
+      { "question": "Is Tidepool affiliated with this comparison?", "answer": "Yes — Tidepool publishes this blog, and the verdict says so. Feature rows are verifiable on both sites." },
+      { "question": "Can Checkinly add a digest later?", "answer": "It could, and if it does this comparison gets rewritten. Today the thread is the whole product, so judge it as the thread." }
+    ],
+    "sources": ["checkinly.com features page", "30-team standup cost survey"],
+    "hubs": ["category/research"]
+  }
+]

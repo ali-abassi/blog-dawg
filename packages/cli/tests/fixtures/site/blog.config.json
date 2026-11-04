@@ -1,0 +1,21 @@
+{
+  "siteName": "Fixture",
+  "origin": "https://fixture.test",
+  "basePath": "/blog",
+  "description": "A tiny fixture blog for tests.",
+  "publisher": { "type": "Organization", "name": "Fixture", "logo": "/blog/logo.png" },
+  "nav": { "homeLabel": "Fixture", "homeUrl": "/" },
+  "brand": { "logo": "/blog/logo.svg" },
+  "hubs": [
+    { "key": "category/news", "name": "News", "blurb": "News from the fixture team, short and honest.", "published": true },
+    { "key": "format/essays", "name": "Essays", "blurb": "Longer fixture essays on testing.", "published": true }
+  ],
+  "authors": [
+    { "id": "ann", "name": "Ann", "role": "Writer", "avatar": "/blog/ann.png", "bio": "Ann writes fixtures." }
+  ],
+  "templates": {
+    "essay": { "minWords": 20, "minExamples": 0, "uniqueDataRatio": 0.4 },
+    "comparison": { "minWords": 20, "minExamples": 0, "uniqueDataRatio": 0.4 }
+  },
+  "cta": { "title": "Try Fixture", "body": "It is a test.", "linkLabel": "Start", "linkHref": "/start" }
+}

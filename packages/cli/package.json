@@ -1,0 +1,69 @@
+{
+  "name": "@aliabassi/blogdawg",
+  "version": "0.14.1",
+  "description": "Blog Dawg: CLI-first blogs and directories with SEO checks, AI-readable Markdown, and fast static delivery.",
+  "keywords": [
+    "blog",
+    "static-site-generator",
+    "seo",
+    "aeo",
+    "directory",
+    "cli",
+    "ai-agents",
+    "markdown"
+  ],
+  "homepage": "https://github.com/ali-abassi/blog-dawg#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ali-abassi/blog-dawg.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/ali-abassi/blog-dawg/issues"
+  },
+  "type": "module",
+  "bin": {
+    "blogdawg": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "check": "npm run build && vitest run",
+    "demo": "node dist/cli.js build --root ../../examples/demo-blog --out ../../examples/demo-blog/dist",
+    "showcase": "npm run build && node dist/cli.js theme preview --root ../../examples/showcase-blog --out ../../examples/showcase-blog/dist-preview",
+    "showcase:serve": "node dist/cli.js serve --root ../../examples/showcase-blog --out ../../examples/showcase-blog/dist-preview --collect-leads --port 4188",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.3.0",
+    "entities": "^6.0.1",
+    "fontkit": "^2.0.4",
+    "ignore": "7.0.14",
+    "marked": "^12.0.0",
+    "pagefind": "1.5.2",
+    "pdfkit": "^0.20.2",
+    "sax": "1.6.1",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@types/fontkit": "^2.0.9",
+    "@types/node": "^22.0.0",
+    "@types/pdfkit": "^0.17.7",
+    "@types/sax": "^1.2.7",
+    "pdf-lib": "^1.17.1",
+    "typescript": "^5.6.0",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}

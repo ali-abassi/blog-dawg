@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "campaigns": [
+    {
+      "id": "banner-placeholder",
+      "eyebrow": "",
+      "title": "Your campaign goes here",
+      "body": "A centrally managed banner placement.",
+      "href": "/blog/about/",
+      "label": "About this demo",
+      "image": "/blog/banner-placeholder.svg"
+    },
+    {
+      "id": "checklist",
+      "eyebrow": "The editor’s toolkit",
+      "title": "A little clarity before you publish.",
+      "body": "The one-page checklist for a stronger argument, clearer sources, and a better final read.",
+      "href": "/blog/article-checklist.txt",
+      "label": "Get the free checklist",
+      "image": "/blog/resource-sheet.svg"
+    }
+  ],
+  "placements": [
+    {
+      "scope": "site",
+      "key": "",
+      "slot": "after-intro",
+      "campaign": "checklist",
+      "enabled": false
+    },
+    {
+      "scope": "site",
+      "key": "",
+      "slot": "mid-article",
+      "campaign": "banner-placeholder",
+      "enabled": true
+    }
+  ],
+  "optins": [
+    {
+      "scope": "site",
+      "key": "",
+      "eyebrow": "The publishing checklist",
+      "imageCaption": "",
+      "enabled": true,
+      "title": "Publish with a clearer head.",
+      "body": "Keep eight practical checks beside your next draft.",
+      "button": "Save my checklist",
+      "privacy": "/blog/privacy/",
+      "endpoint": "/__blogdawg/leads",
+      "resource": "/blog/article-checklist.txt",
+      "image": "/blog/resource-sheet.svg",
+      "benefits": [
+        "Check the promise and the evidence.",
+        "Catch broken links and awkward mobile layouts.",
+        "Choose one useful next step."
+      ]
+    }
+  ]
+}

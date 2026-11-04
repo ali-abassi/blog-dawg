@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "red-vs-blue",
+    "a": "Red",
+    "b": "Blue",
+    "verdict": "Red wins for fixtures because its errors read better.",
+    "verdict_short": "red reads better",
+    "description": "Red versus Blue for fixture authors, compared on readability.",
+    "intro": "Two colors dominate fixture palettes. We compared them on readability alone.",
+    "specs": [
+      { "feature": "Contrast", "a": "High", "b": "Medium" },
+      { "feature": "Calm", "a": "Low", "b": "High" }
+    ],
+    "strengths_a": ["alerts", "errors"],
+    "strengths_b": ["backgrounds", "links"],
+    "faq": [{ "question": "Which is calmer?", "answer": "Blue, by a wide margin." }],
+    "sources": ["contrast study 2026"],
+    "hubs": ["format/essays"]
+  },
+  {
+    "slug": "up-vs-down",
+    "a": "Up",
+    "b": "Down",
+    "verdict": "Up wins for dashboards because growth points that way.",
+    "verdict_short": "up points growthward",
+    "description": "Up versus Down for dashboard arrows, compared on convention.",
+    "intro": "Arrows carry meaning before numbers do. We checked the convention.",
+    "specs": [{ "feature": "Convention", "a": "Growth", "b": "Decline" }],
+    "strengths_a": ["growth"],
+    "strengths_b": ["declines"],
+    "faq": [{ "question": "Is down ever good?", "answer": "For latency charts, yes." }],
+    "sources": ["dashboard survey 2026"],
+    "hubs": ["format/essays"]
+  }
+]

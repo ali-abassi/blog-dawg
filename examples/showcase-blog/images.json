@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "id": "inline-example",
+      "scope": "site",
+      "key": "",
+      "slot": "mid-article",
+      "src": "/blog/image-placeholder.svg",
+      "alt": "Inline image placement for a screenshot, photograph, or illustration",
+      "caption": "An inline image placement, managed centrally from the CLI.",
+      "enabled": true
+    }
+  ]
+}

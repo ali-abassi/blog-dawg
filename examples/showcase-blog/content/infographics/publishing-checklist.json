@@ -1,0 +1,29 @@
+{
+  "title": "A small checklist before you publish",
+  "subtitle": "A practical field guide from Harbor Notes",
+  "items": [
+    {
+      "title": "Check that the promise is delivered",
+      "body": "Make sure the article answers the question its title promises."
+    },
+    {
+      "title": "Verify claims against their sources",
+      "body": "Open the original sources and check the scope of each claim."
+    },
+    {
+      "title": "Read the page on a narrow screen",
+      "body": "Try the actual page, table of contents, tables, and forms on a phone."
+    },
+    {
+      "title": "Follow every promised action",
+      "body": "Download the resource and verify the full opt-in journey."
+    },
+    {
+      "title": "Separate automated checks from judgment",
+      "body": "Keep local technical results separate from unmeasured live outcomes."
+    }
+  ],
+  "sources": [
+    "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  ]
+}
