@@ -32,7 +32,7 @@ it("keeps article metadata safe and consistent with the preferred HTML and struc
 
 it("emits rendered article components, evidence and locally resolved links in its Markdown twin", async () => {
   const site = fixture(), post = site.posts.find(item => item.slug === "alpha")!;
-  for (const item of site.posts) item.updated = "2026-09-27";
+  for (const item of site.posts) item.updated = item.mtime = "2026-09-27"; // independent of the checkout's git history
   post.canonicalUrl = "https://publisher.example/original/";
   post.source += '\n\n## Results\n\nIntro with [local guide](../about/) and [source](https://evidence.example/study).\n\n::: table Findings\nMeasure,Result\nTime,Fast\n:::\n\n## Next steps\n\nUse the findings.';
   post.html = renderBody(post.source, "test", "");
