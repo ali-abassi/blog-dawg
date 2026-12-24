@@ -17,10 +17,19 @@ export function listMarkdown(dir: string): string[] {
     .sort();
 }
 
+/** Whether git could know anything about this folder. Outside a repository, asking it is a wasted process. */
+function underGit(dir: string): boolean {
+  if (process.env["GIT_DIR"]) return true;
+  for (let at = resolve(dir); ; at = dirname(at)) {
+    if (existsSync(join(at, ".git"))) return true;
+    if (at === dirname(at)) return false;
+  }
+}
+
 export function fileMtime(path: string): string {
   const absolute = resolve(path);
   try {
-    const logged = execFileSync("git", ["log", "-1", "--format=%cs", "--", absolute], {
+    const logged = !underGit(dirname(absolute)) ? "" : execFileSync("git", ["log", "-1", "--format=%cs", "--", absolute], {
       cwd: dirname(absolute), encoding: "utf8", stdio: ["ignore", "pipe", "ignore"],
     }).trim();
     if (/^\d{4}-\d{2}-\d{2}$/.test(logged)) return logged;
@@ -35,6 +44,7 @@ export function fileMtime(path: string): string {
  *  every article at once, whatever its real dates. */
 export function revisionDates(dir: string): Map<string, string> {
   const dates = new Map<string, string>();
+  if (!underGit(dir)) return dates;
   let log = "";
   try {
     log = execFileSync("git", ["log", "--diff-filter=M", "--format=@%cs", "--name-only", "--relative", "--", "."], {
