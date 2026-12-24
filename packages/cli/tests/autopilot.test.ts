@@ -373,3 +373,12 @@ it("flags the publication claiming a source's measurements as its own", async ()
   expect(texts).toContain("In our audit, 43 of 60 were Low budget.");
   expect(texts).not.toContain("Our library holds 467 ads.");
 });
+
+it("holds a draft that carries raw HTML or a script link", () => {
+  const brief = { title: "T", description: "d".repeat(130) } as unknown as Brief;
+  const found = { facts: [], sources: [], data: [] } as unknown as Research;
+  const profile = { domain: "demo.test", links: [] } as unknown as SiteProfile;
+  const codes = (body: string) => deterministicIssues(body, brief, found, profile, 1).map(issue => issue.code);
+  for (const body of ["<script>fetch('https://evil.test')</script>", "An <img src=x onerror=alert(1)> here.", "[go]: javascript:alert(1)\n\nSee [go].", "<iframe\nsrc=//evil.test></iframe>"]) expect(codes(body), body).toContain("RAW-HTML");
+  for (const body of ["Put `<script>` last.", "```html\n<div>ok</div>\n```", "See <https://demo.test/a> when a < b and <5 minutes pass.", "<!-- note -->"]) expect(codes(body), body).not.toContain("RAW-HTML");
+});
