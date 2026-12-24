@@ -13,10 +13,13 @@ With a local install, run it as `npx blogdawg`. From a source clone, run `npm li
 `add` reads the project, then:
 
 1. **Finds the build.** Vite (including `vite build web` and `build.outDir`), Astro,
-   Next.js with `output: "export"`, SvelteKit with adapter-static, `nuxt generate`,
+   Next.js with `output: "export"`, SvelteKit with adapter-static (set in
+   `vite.config` or `svelte.config`), `nuxt generate`,
    Eleventy, Gatsby, Create React App, Hugo and Jekyll. Server-rendered setups are
    reported as unsupported, with the fix, instead of guessed. `--out <folder>` and
-   `--script <name>` override detection.
+   `--script <name>` override detection. Next.js `cacheComponents` (on in new
+   `create-next-app` projects) does not work with a static export, so `add` stops
+   and names the change to make; it never edits `next.config`.
 2. **Keeps Blog Dawg inside the project.** It packs the running CLI into
    `vendor/blogdawg/aliabassi-blogdawg-<version>.tgz` (about 0.8 MB), adds it as a
    devDependency and runs the project's package manager. Builds then work on any
