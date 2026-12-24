@@ -6,7 +6,7 @@ description: Operate a reusable static blog entirely through the Blog Dawg CLI: 
 # Blog Dawg agent contract
 
 Use the project's installed `blogdawg` binary (`npx --no-install blogdawg` for a
-local dependency). Node 22.12+ is required. A blog root contains
+local dependency). Node 22.13+ is required. A blog root contains
 `blog.config.json`, content, authors, templates and static assets. Read current
 state before writing; preserve unrelated content and configuration.
 

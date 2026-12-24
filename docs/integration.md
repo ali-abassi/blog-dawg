@@ -47,7 +47,7 @@ The manual steps below remain the reference for what `add` does.
 
 ## Manual setup
 
-Use Node 22.12 or newer. Blog Dawg builds ordinary static files and requires no
+Use Node 22.13 or newer. Blog Dawg builds ordinary static files and requires no
 production server, database, paid API or framework migration. Keep the blog's
 source directory separate from the host's public output. Blog Dawg is not on npm
 yet; install a tarball built from this repository, as below. The package is `@aliabassi/blogdawg` (`@aliabassi/blogkit` before 0.12;

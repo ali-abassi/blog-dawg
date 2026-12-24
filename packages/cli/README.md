@@ -1,6 +1,6 @@
 # Blog Dawg
 
-Private, reusable static blog CLI. Requires Node 22.12+.
+Private, reusable static blog CLI. Requires Node 22.13+.
 
 ```sh
 blogdawg help agent --json

@@ -55,7 +55,7 @@ PDF downloads, listening controls, your own banners and lead forms, without buil
 
 ## Get started
 
-**Node 22.12+**. No provider key needed for the local demo.
+**Node 22.13+**. No provider key needed for the local demo.
 
 ```sh
 git clone https://github.com/ali-abassi/blog-dawg.git && cd blog-dawg

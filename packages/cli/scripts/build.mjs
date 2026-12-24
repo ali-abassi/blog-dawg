@@ -1,7 +1,8 @@
-import { chmodSync, cpSync, mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import { stripTypeScriptTypes } from "node:module";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const stage = mkdtempSync(join(root, ".build-"));
@@ -27,7 +28,16 @@ function prune(target, expected) {
 }
 
 try {
-  execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", join(root, "tsconfig.json"), "--outDir", stage], { stdio: "inherit" });
+  // Type errors stop the build wherever TypeScript is installed. Node removes the types itself, so a
+  // plain `npm ci --omit=dev` can build too.
+  const tsc = join(root, "node_modules/typescript/bin/tsc");
+  if (existsSync(tsc)) execFileSync(process.execPath, [tsc, "-p", join(root, "tsconfig.json")], { stdio: "inherit" });
+  for (const file of readdirSync(join(root, "src"), { recursive: true })) {
+    if (!file.endsWith(".ts")) continue;
+    const target = join(stage, file.replace(/\.ts$/, ".js"));
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, stripTypeScriptTypes(readFileSync(join(root, "src", file), "utf8")));
+  }
   for (const folder of ["themes/default", "assets/fonts", "assets/licenses"]) {
     cpSync(join(root, "src", folder), join(stage, folder), { recursive: true });
   }
