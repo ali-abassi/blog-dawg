@@ -1,5 +1,4 @@
-import PDFDocument from "pdfkit";
-import { openSync, type Font } from "fontkit";
+import type { Font } from "fontkit";
 import { marked, type Token, type Tokens } from "marked";
 import { decodeHTML } from "entities";
 import { createHash } from "node:crypto";
@@ -121,6 +120,8 @@ function wrapLongText(value: string): string {
 }
 
 export async function articlePdf(config: BlogConfig, post: Post): Promise<Buffer> {
+  // Most commands never write a PDF, so the PDF and font libraries load here, not at start-up.
+  const [{ default: PDFDocument }, { openSync }] = await Promise.all([import("pdfkit"), import("fontkit")]);
   fontCoverage ??= openSync(regularFont) as Font;
   const unsupported = new Set<string>();
   function text(value: string): string {
