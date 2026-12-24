@@ -109,8 +109,8 @@ async function compare(root: string, flags: Flags, json: boolean): Promise<Envel
 }
 
 export async function runBrand(positional: string[], flags: Flags, json: boolean): Promise<Envelope> {
-  commandFlags(flags, "brand", ["url", "out", "widths", "from", "theme", "site", "blog", "width"], ["dry-run", "keep-logo"]);
   const action = positional[0] ?? "";
+  commandFlags(flags, `brand ${action}`.trim(), ["url", "out", "widths", "from", "theme", "site", "blog", "width"], ["keep-logo", ...(action === "apply" ? ["dry-run"] : [])]);
   if (positional.length > 1 || !["capture", "apply", "compare"].includes(action)) throw new UsageError(USAGE);
   const root = resolveRoot(flags);
   if (action === "capture") return capture(root, flags, json);
