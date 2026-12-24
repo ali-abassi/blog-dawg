@@ -15,6 +15,10 @@ Fully customizable, so it looks and sounds like your brand.
 
 ## See it
 
+<img src="assets/demo.gif" width="960" alt="A terminal installs Blog Dawg and builds a 17-page demo blog, then a browser opens the blog and scrolls through an article">
+
+<sub>A real run of the commands in [Get started](#get-started). Tidepool is a made-up company. Waits over 1.5 seconds are shortened.</sub>
+
 <table>
 <tr>
 <td width="50%">
