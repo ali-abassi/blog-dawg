@@ -3,9 +3,12 @@
 ## One command
 
 ```sh
-node /path/to/blog-dawg/packages/cli/dist/cli.js add ./my-app --origin https://your-domain.com --dry-run
-node /path/to/blog-dawg/packages/cli/dist/cli.js add ./my-app --origin https://your-domain.com --verify
+blogdawg add ./my-app --origin https://your-domain.com --dry-run
+blogdawg add ./my-app --origin https://your-domain.com --verify
 ```
+
+With a local install, run it as `npx blogdawg`. From a source clone, run `npm link` in
+`packages/cli` to get the `blogdawg` command.
 
 `add` reads the project, then:
 
@@ -52,13 +55,14 @@ The manual steps below remain the reference for what `add` does.
 
 Use Node 22.13 or newer. Blog Dawg builds ordinary static files and requires no
 production server, database, paid API or framework migration. Keep the blog's
-source directory separate from the host's public output. Blog Dawg is not on npm
-yet; install a tarball built from this repository, as below. The package is `@aliabassi/blogdawg` (`@aliabassi/blogkit` before 0.12;
+source directory separate from the host's public output. The package is
+`@aliabassi/blogdawg` (`@aliabassi/blogkit` before 0.12;
 `blogdawg add` replaces the old entry, and a blog's old `.blogkit/` folder moves to `.blogdawg/` on first use). The command is `blogdawg`.
 
 ## Install a portable package
 
-From this repository:
+Use this to install from source, for unreleased changes or before the package is on npm.
+From the repository:
 
 ```sh
 npm ci --prefix packages/cli
