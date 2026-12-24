@@ -14,7 +14,6 @@ import { canonicalPath, pagePath } from "./urls.js";
 
 export interface QaIssue { code: string; message: string; fix: string }
 export interface QaScores { [name: string]: number }
-export interface QaResult { pass: boolean; issues: QaIssue[]; scores: QaScores; failed: string[]; composite: number; words: number; via: string }
 
 const HEDGES = ["may vary", "results may", "not guaranteed", "consult a", "this is not advice", "not financial advice", "not legal advice", "your mileage", "snapshot", "we cannot guarantee", "for informational purposes"];
 const strip = (url: string) => url.replace(/#.*$/, "").replace(/\/+$/, "");

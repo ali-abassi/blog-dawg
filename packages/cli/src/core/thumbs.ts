@@ -21,10 +21,6 @@ export function thumbAttr(displayWidth: number): string {
   return `data-thumb="${displayWidth}"`;
 }
 
-export function stripThumbAttrs(html: string): string {
-  return html.replace(/\sdata-thumb="\d+"/g, "");
-}
-
 interface Job {
   src: string;
   display: number;

@@ -86,17 +86,6 @@ export interface DirectoryCategory {
 
 export type DirectoryKind = "resource" | "business" | "person" | "place" | "course";
 
-export interface DirectoryLocation extends DataRecord {
-  locality: string;
-  label?: string;
-  street?: string;
-  region?: string;
-  postalCode?: string;
-  country?: string;
-  mapUrl?: string;
-  phone?: string;
-}
-
 export interface DirectoryLabels {
   singular: string;
   plural: string;
@@ -313,4 +302,3 @@ export interface JsonLd {
 
 export type JsonLdValue = string | number | boolean | JsonLd | readonly JsonLdValue[];
 
-export type CheckStatus = "published" | "draft" | "queued";
