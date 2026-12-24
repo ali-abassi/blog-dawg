@@ -59,7 +59,7 @@ PDF downloads, listening controls, your own banners and lead forms, without buil
 
 ```sh
 git clone https://github.com/ali-abassi/blog-dawg.git && cd blog-dawg
-npm ci --prefix packages/cli
+npm ci --omit=dev --prefix packages/cli
 npm run build --prefix packages/cli
 node packages/cli/dist/cli.js build --root examples/demo-blog --out /tmp/blog-dawg-demo
 node packages/cli/dist/cli.js serve --root examples/demo-blog --out /tmp/blog-dawg-demo --port 4177

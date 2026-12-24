@@ -69,6 +69,11 @@ writeFileSync(join(consumer, "ai.csv"), "Top pages,Impressions\nhttps://publishe
 assert.equal(run(["ai-performance", "--file", "ai.csv", "--dimension", "page", ...root]).rows[0].impressions, 25);
 run(["seo", "inspect", "--limit", "0", ...root], 2);
 run(["config", "set", "site", "directories[0].searchProvider", '"pagefind"', ...root]);
+// Full-text search asks for its own package, says how to get it, then works.
+const missing = spawnSync(process.execPath, [cli, "--json", "build", "--out", "dist", ...root], { cwd: consumer, encoding: "utf8" });
+const install = /npm install --save-dev (pagefind@[\d.]+)/.exec(JSON.parse(missing.stdout).errors[0].message);
+assert(missing.status === 1 && install, "Building with Pagefind missing must name the package to install");
+execFileSync("npm", ["install", "--no-audit", "--no-fund", "--save-dev", install[1]], { cwd: consumer, stdio: "pipe" });
 run(["build", "--out", "dist", ...root]);
 assert(readFileSync(join(consumer, "dist/journal/llms.txt"), "utf8").includes("Sitemap:"));
 assert(!JSON.parse(readFileSync(join(consumer, "dist/journal/search.json"), "utf8")).some(row => row.url.includes("/tools/")));

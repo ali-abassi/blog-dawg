@@ -325,7 +325,8 @@ create indexable combinations. Empty collections produce no page or navigation
 link. Search-off directories still render their static collection pages.
 
 The default search provider is `json`. `pagefind` enables full-text segmented
-search and a global `/search/` page. It excludes draft, noindex, omitted and
+search and a global `/search/` page, after `npm install --save-dev pagefind@1.5.2`.
+It excludes draft, noindex, omitted and
 search-off listings. The generated search page is noindex; collection pages
 have their own canonical URLs and appear in the sitemap.
 

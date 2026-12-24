@@ -116,7 +116,8 @@ Use `directory import --mode merge --dry-run --plan-out plan.json` to review
 updates before `directory import --apply-plan plan.json`. Use `redirects` for
 exact managed route migrations; builds reject missing targets and collisions.
 Directory facets and curated locality collections live in config. Pagefind is
-opt-in through `searchProvider: "pagefind"`; `search: "off"` stays excluded.
+opt-in through `searchProvider: "pagefind"` and needs
+`npm install --save-dev pagefind@1.5.2`; `search: "off"` stays excluded.
 
 Site-wide robots policy, provider credentials and PDF canonical
 response headers belong to the deployment host. `--emit-robots` supplies sitemap
