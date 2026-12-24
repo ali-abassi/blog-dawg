@@ -84,9 +84,6 @@ export function renderImageSlot(root: string, config: BlogConfig, post: Post): s
   }
   return `<figure class="bk-image-slot" data-image="${escapeAttr(image.id)}" data-slot="mid-article"><img src="${escapeAttr(image.src)}" alt="${escapeAttr(image.alt)}" width="${size.width}" height="${size.height}" loading="lazy" decoding="async">${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ""}</figure>`;
 }
-export function imageAssetPaths(root: string): string[] {
-  return [...new Set(readImages(root).images.filter((item) => item.enabled && item.src.startsWith("/")).map((item) => item.src))];
-}
 export function imageIssues(root: string, config: BlogConfig): GateIssue[] {
   let images: ImageConfig;
   try { images = readImages(root); } catch (error) { return [{ code: "image-config", path: "images.json", message: error instanceof Error ? error.message : "Invalid images.json" }]; }

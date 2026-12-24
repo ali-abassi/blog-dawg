@@ -26,37 +26,29 @@ function underGit(dir: string): boolean {
   }
 }
 
-export function fileMtime(path: string): string {
-  const absolute = resolve(path);
-  try {
-    const logged = !underGit(dirname(absolute)) ? "" : execFileSync("git", ["log", "-1", "--format=%cs", "--", absolute], {
-      cwd: dirname(absolute), encoding: "utf8", stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(logged)) return logged;
-  } catch {
-
-  }
-  return statSync(absolute).mtime.toISOString().slice(0, 10);
+function gitLog(cwd: string, args: string[]): string {
+  if (!underGit(cwd)) return "";
+  try { return execFileSync("git", ["-c", "core.quotePath=false", "log", ...args], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 256 * 1024 * 1024 }); }
+  catch { return ""; }
 }
 
-/** When each article was last edited after it first appeared in git, by slug, from one `git log`.
- *  Adding a file is not an edit: a copied folder, a squashed release or a shallow CI clone adds
- *  every article at once, whatever its real dates. */
-export function revisionDates(dir: string): Map<string, string> {
+export function fileMtime(path: string): string {
+  const absolute = resolve(path);
+  const logged = gitLog(dirname(absolute), ["-1", "--format=%as", "--", absolute]).trim();
+  return /^\d{4}-\d{2}-\d{2}$/.test(logged) ? logged : statSync(absolute).mtime.toISOString().slice(0, 10);
+}
+
+// When each file in a folder was last edited, from one Git call. The commit that first adds a
+// file (an import, or every file in a shallow clone, the default on deploy hosts) is not an
+// edit, and neither is a copy that only changes the file system's date: those files are absent.
+// The author date survives a rebase; the committer date does not.
+function editDates(dir: string): Map<string, string> {
   const dates = new Map<string, string>();
-  if (!underGit(dir)) return dates;
-  let log = "";
-  try {
-    log = execFileSync("git", ["log", "--diff-filter=M", "--format=@%cs", "--name-only", "--relative", "--", "."], {
-      cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 256 * 1024 * 1024,
-    });
-  } catch {
-    return dates;
-  }
+  if (!existsSync(dir)) return dates;
   let date = "";
-  for (const line of log.split("\n")) {
-    if (line.startsWith("@")) date = line.slice(1);
-    else if (line.endsWith(".md") && !dates.has(line.slice(0, -3))) dates.set(line.slice(0, -3), date);
+  for (const line of gitLog(dir, ["--diff-filter=M", "--relative", "--name-only", "--format=>%as", "--", "."]).split("\n")) {
+    if (line.startsWith(">")) date = line.slice(1);
+    else if (line && !dates.has(line)) dates.set(line, date);
   }
   return dates;
 }
@@ -120,11 +112,10 @@ export function parsePost(slug: string, source: string, where: string, mtime: st
 
 export function loadPosts(root: string, ctaHtml: string): Post[] {
   const dir = join(root, "content", "posts");
-  const slugs = listMarkdown(dir);
-  const revised = slugs.length ? revisionDates(dir) : new Map<string, string>();
-  return slugs.map((slug) => {
+  const edited = editDates(dir);
+  return listMarkdown(dir).map((slug) => {
     const path = join(dir, `${slug}.md`);
-    return parsePost(slug, readFileSync(path, "utf8"), `content/posts/${slug}.md`, revised.get(slug) ?? "", ctaHtml);
+    return parsePost(slug, readFileSync(path, "utf8"), `content/posts/${slug}.md`, edited.get(`${slug}.md`) ?? "", ctaHtml);
   });
 }
 

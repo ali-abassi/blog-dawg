@@ -209,6 +209,13 @@ export function runAdd(positional: string[], flags: Flags, json: boolean): Envel
   const ignoreFile = join(blogRoot, ".gitignore"), ignoreBefore = readText(ignoreFile);
   const ignored = ignoreBefore !== null && ignoreBefore.split(/\r?\n/).some(line => /^\/?\.blogdawg\/?$/.test(line.trim()));
   if (!ignored) changes.push({ path: `${blogDir}/.gitignore`, action: ignoreBefore === null ? "create" : "update", summary: "keeps .blogdawg/ (local results, Search Console data, autopilot runs, build state) out of git" });
+  // Eleventy and Jekyll render every Markdown file in the project, which would publish the
+  // blog's drafts and raw sources next to the built blog.
+  const skipFile = join(project, ".eleventyignore"), skipBefore = readText(skipFile);
+  const skip = host.framework === "eleventy" && !(skipBefore ?? "").split(/\r?\n/).some(line => line.trim().replace(/^\.\/|\/$/g, "") === blogDir);
+  if (skip) changes.push({ path: ".eleventyignore", action: skipBefore === null ? "create" : "update", summary: `keeps Eleventy from publishing ${blogDir}/ sources and drafts` });
+  if (host.framework === "jekyll" && !/^exclude:/m.test(readText(join(project, "_config.yml")) ?? "")) warnings.push(`Jekyll would publish the files in ${blogDir}/, drafts included. Add this line to _config.yml: exclude: [${blogDir}]`);
+  else if (host.framework === "jekyll") warnings.push(`Jekyll would publish the files in ${blogDir}/, drafts included. Make sure the exclude list in _config.yml names ${blogDir}.`);
   const collision = hostCollision(project, host.publicDir, pub.basePath);
   if (collision) warnings.push(collision);
   const hosting = detectHosting(project, host.outDir, pub.basePath, pub.trailingSlash);
@@ -228,6 +235,7 @@ export function runAdd(positional: string[], flags: Flags, json: boolean): Envel
     writeFileSync(join(project, "package.json"), `${JSON.stringify(pkg.json, null, pkg.indent)}\n`);
   }
   if (!ignored) writeFileSync(ignoreFile, `${ignoreBefore === null ? "" : `${ignoreBefore.replace(/\s*$/, "")}\n`}.blogdawg/\n`);
+  if (skip) writeFileSync(skipFile, `${skipBefore === null ? "" : `${skipBefore.replace(/\s*$/, "")}\n`}${blogDir}/\n`);
   if (robots?.path && robots.after !== null && robots.after !== robots.before) {
     mkdirSync(join(project, host.publicDir!), { recursive: true });
     writeFileSync(join(project, robots.path), robots.after);

@@ -159,10 +159,6 @@ export function renderOptin(root: string, _config: BlogConfig, post: Post): stri
   const art = item.image ? `<div class="bk-optin-art" aria-hidden="true"><img src="${a(item.image)}" alt="" width="520" height="640" loading="lazy">${item.imageCaption ? `<span>${e(item.imageCaption)}</span>` : ""}</div>` : "";
   return `<section id="reader-resource" class="bk-optin${item.image ? " bk-optin-with-art" : ""}" aria-labelledby="${id}">${art}<div class="bk-optin-content">${item.eyebrow ? `<p class="bk-optin-eyebrow">${e(item.eyebrow)}</p>` : ""}<h2 id="${id}">${e(item.title)}</h2><p class="bk-optin-description">${e(item.body)}</p>${benefits}<form class="bk-optin-form" method="post" action="${a(item.endpoint)}"><input type="hidden" name="post" value="${a(post.slug)}"><div class="bk-optin-field"><label for="${id}-email">Your email</label><input class="bk-optin-email" type="email" id="${id}-email" name="email" autocomplete="email" maxlength="254" required inputmode="email" autocapitalize="none" spellcheck="false" aria-describedby="${id}-status" placeholder="you@example.com"></div><label class="bk-optin-consent"><input type="checkbox" name="consent" value="yes" required><span>${e(consent)} <a href="${a(item.privacy)}">Privacy policy</a>.</span></label><button type="submit">${e(item.button)} <span aria-hidden="true">→</span></button><p id="${id}-status" class="bk-optin-status">${e(assurance)}</p></form></div></section>`;
 }
-export function growthAssetPaths(root: string, _config: BlogConfig): string[] {
-  const growth = readGrowth(root);
-  return [...new Set([...growth.campaigns.map((item) => item.image), ...growth.optins.flatMap((item) => [item.resource, item.image])].filter((url) => url.startsWith("/")))];
-}
 export function growthLocalAssetPath(root: string, config: BlogConfig, url: string): string | null {
   if (!url.startsWith("/")) return null;
   const pathname = decodeURIComponent(url.split(/[?#]/)[0] ?? "");

@@ -122,7 +122,7 @@ it("catches bad references, missing provenance, slugs, dates, and paths", () => 
 
 it("reports the full failing-blog fixture with one code per defect", () => {
   const site = loadSite(new URL("./fixtures/failing-blog", import.meta.url).pathname);
-  for (const post of site.posts) if (post.slug === "stale") post.mtime = "2026-09-27";
+  site.posts[0]!.mtime = "2999-01-01"; // an edit in git after the declared update
   const found = contentGates(site).errors.map((error) => error.code);
   for (const code of ["DUP-TITLE", "DUP-DESC", "NEAR-DUP", "THIN", "SCHEMA", "NO-PROVENANCE", "STALE-DATE", "DUP-PATH"]) {
     expect(found).toContain(code);

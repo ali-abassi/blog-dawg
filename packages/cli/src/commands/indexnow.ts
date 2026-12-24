@@ -6,8 +6,8 @@ import { commandFlags } from "./io.js";
 import { envelope, hasFlag, resolveRoot, say, UsageError, type Envelope, type Flags } from "./shared.js";
 
 export async function runIndexNow(positional: string[], flags: Flags, json: boolean): Promise<Envelope> {
-  commandFlags(flags, "indexnow", [], ["all", "dry-run"]);
   const action = positional[0];
+  commandFlags(flags, `indexnow ${action ?? ""}`.trim(), [], action === "submit" ? ["all", "dry-run"] : []);
   if (positional.length !== 1 || (action !== "init" && action !== "submit")) throw new UsageError("Use indexnow init --root <blog>, then after deploying: indexnow submit --root <blog> [--all] [--dry-run].");
   const root = resolveRoot(flags), config = loadConfig(root), out = envelope("indexnow");
   if (action === "init") {

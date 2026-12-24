@@ -14,13 +14,17 @@ import { canonicalPath, pagePath } from "./urls.js";
 
 export interface QaIssue { code: string; message: string; fix: string }
 export interface QaScores { [name: string]: number }
-export interface QaResult { pass: boolean; issues: QaIssue[]; scores: QaScores; failed: string[]; composite: number; words: number; via: string }
 
 const HEDGES = ["may vary", "results may", "not guaranteed", "consult a", "this is not advice", "not financial advice", "not legal advice", "your mileage", "snapshot", "we cannot guarantee", "for informational purposes"];
 const strip = (url: string) => url.replace(/#.*$/, "").replace(/\/+$/, "");
 
 export function markdownLinks(body: string): string[] {
   return [...body.matchAll(/\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g)].map(match => match[1] ?? "");
+}
+
+function rawMarkup(body: string): boolean {
+  const text = body.replace(/^(```|~~~)[\s\S]*?^\1/gm, "").replace(/`[^`\n]*`/g, "").replace(/<!--[\s\S]*?-->/g, "");
+  return /<\/?[a-z][a-z0-9-]*(?=[\s/>])/i.test(text) || /(\]\(|\]:)\s*<?\s*(javascript|data|vbscript):/i.test(text);
 }
 
 export function proseText(body: string): string {
@@ -93,6 +97,8 @@ export function deterministicIssues(body: string, brief: Brief, found: Research,
   const ownWords = proseText(body).replace(/!\[[^\]]*\]/g, "").replace(/\u201c[^\u201d]*\u201d|"[^"\n]*"/g, " ");
   if (/!/.test(ownWords)) add("EXCLAMATION", "Uses exclamation marks outside quotations.", "Remove every exclamation mark from your own sentences; quoted copy may keep its punctuation.");
   if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(ownWords)) add("EMOJI", "Uses emoji outside quotations.", "Remove every emoji from your own sentences; quoted copy may keep its emoji.");
+  // The writer reads fetched web pages, so any markup it emits could have been planted there.
+  if (rawMarkup(body)) add("RAW-HTML", "Uses raw HTML or a script link.", "Remove every HTML tag and every javascript: or data: link; write plain Markdown.");
   const sources = new Set(found.sources.map(source => strip(source.url)));
   const internal = new Set(profile.links.map(link => strip(link.path)));
   const badExternal: string[] = [], badInternal: string[] = [];

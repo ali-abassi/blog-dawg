@@ -81,6 +81,7 @@ Off-audience, covered, risky or low-value ideas are rejected with the reason. Th
      - banned AI phrases and stacked caveats;
      - every external link is a researched source and every internal link a real page;
      - every percentage, price, decimal or number over 12 appears in the evidence;
+     - no raw HTML and no `javascript:` or `data:` links, since the writer reads fetched pages;
      - title and description length;
      - Blog Dawg's own `check` gates on the site with the post in it.
    - **Claim audit:** the writer lists every checkable claim, and the decision model checks

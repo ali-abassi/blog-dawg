@@ -137,8 +137,6 @@ export function validateDirectoryRows(config: BlogConfig, family: string, rows: 
   });
 }
 
-export function directoryRows(config: BlogConfig, family: string, rows: DataRecord[]): DataRecord[] { return validateDirectoryRows(config, family, rows); }
-
 export interface DirectorySource {
   directory: DirectoryConfig;
   entries: DataRecord[];
