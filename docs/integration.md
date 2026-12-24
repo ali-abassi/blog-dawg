@@ -32,7 +32,10 @@ node /path/to/blog-dawg/packages/cli/dist/cli.js add ./my-app --origin https://y
    static robots.txt, or creates an allow-all file with that line. When a source
    file generates robots.txt, it only reports the line to add. It warns when
    robots.txt blocks the blog.
-6. **Checks the deploy.** It reads wrangler (JSON, JSONC, TOML), `vercel.json`,
+6. **Keeps the sources private.** Eleventy and Jekyll render every Markdown file in
+   a project, drafts included. For Eleventy, `add` lists `blog/` in
+   `.eleventyignore`; for Jekyll it tells you the `exclude` line for `_config.yml`.
+7. **Checks the deploy.** It reads wrangler (JSON, JSONC, TOML), `vercel.json`,
    `netlify.toml` and `firebase.json`, and warns when the deploy serves a
    different folder than the blog builds into, when a Cloudflare Worker runs before
    the blog's static files (`run_worker_first`), when single-page-app fallbacks

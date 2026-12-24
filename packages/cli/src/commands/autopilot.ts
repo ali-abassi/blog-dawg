@@ -135,8 +135,9 @@ function schedule(root: string, flags: Flags, json: boolean): Envelope {
 }
 
 export async function runAutopilotCommand(positional: string[], flags: Flags, json: boolean): Promise<Envelope> {
-  commandFlags(flags, "autopilot", ["limit", "idea", "days", "hour", "deploy", "research-from"], ["draft-only", "skip-images", "refresh-ideas", "force", "dry-run"]);
   const action = positional[0] ?? "";
+  // Only schedule has a dry run; anywhere else it would be ignored and the real work would run.
+  commandFlags(flags, `autopilot ${action}`.trim(), ["limit", "idea", "days", "hour", "deploy", "research-from"], ["draft-only", "skip-images", "refresh-ideas", "force", ...(action === "schedule" ? ["dry-run"] : [])]);
   if (positional.length > 1 || !["init", "ideas", "run", "status", "schedule"].includes(action)) throw new UsageError(USAGE);
   if (action === "schedule") return schedule(resolveRoot(flags), flags, json);
   const root = resolveRoot(flags);

@@ -90,7 +90,11 @@ export function runInit(positional: string[], flags: Flags, json: boolean): Enve
   if (positional.length > 1 || (positional.length && flags.values.has("dir"))) throw new UsageError("init takes one destination: a positional directory or --dir.");
   const root = resolveRoot(flags);
   const { dir, target } = targetDir(root, positional, flags);
-  if (existsSync(join(target, "blog.config.json")) && !hasFlag(flags, "force")) return existsEnvelope(dir);
+  if (existsSync(join(target, "blog.config.json")) && !hasFlag(flags, "force")) {
+    const refused = existsEnvelope(dir);
+    if (!json) process.stderr.write(`blogdawg: ${refused.errors[0]!.message}\n`);
+    return refused;
+  }
   const site = flag(flags, "site", "Example");
   const origin = flag(flags, "origin", "https://example.com");
   const written = writeScaffold(target, site, origin, hasFlag(flags, "force"), flag(flags, "base-path", "/blog"), flag(flags, "theme", "default"));

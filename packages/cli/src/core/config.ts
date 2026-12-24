@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { defaultAccent, isHexColor } from "./accent.js";
 import { parseDirectoryCollections, parseDirectoryFacets, parseDirectoryIndexing } from "./directory-config.js";
 import type {
@@ -494,8 +494,14 @@ function parseRobots(value: Json | undefined): RobotsConfig {
 }
 
 export function loadConfig(root: string): BlogConfig {
-  const text = readFileSync(join(root, "blog.config.json"), "utf8");
-  const raw: Json = JSON.parse(text);
+  let text: string, raw: Json;
+  try { text = readFileSync(join(root, "blog.config.json"), "utf8"); }
+  catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    throw new Error(`No blog.config.json in ${resolve(root)}. Pass --root <blog folder>, or create one with blogdawg init.`);
+  }
+  try { raw = JSON.parse(text); }
+  catch (error) { throw new Error(`blog.config.json is not valid JSON: ${(error as Error).message}`); }
   if (!isObj(raw)) fail("must be a JSON object.");
   guardKnownKeys(raw);
   const siteName = reqStr(raw.siteName, "siteName");

@@ -9,7 +9,7 @@ import { infographicIssues } from "./infographic.js";
 import { extraPaths, themeAssetIssues } from "./emit.js";
 import { canonicalPath, pagePath } from "./urls.js";
 import { homePath, renderHome, renderPost } from "./pages.js";
-import { renderAuthor, renderFamilyHub, renderHub, renderNotFound, renderRow, renderStatic, renderTag } from "./pages2.js";
+import { renderAuthor, renderFamilyHub, renderHub, renderRow, renderStatic, renderTag } from "./pages2.js";
 import { latestCount } from "./pagebits.js";
 import type { FamilyDef } from "./family.js";
 import type { GateIssue, GateReport, Post } from "./types.js";
@@ -218,6 +218,3 @@ export function renderAll(site: Site, extras: Set<string>): RenderedSite {
   };
 }
 
-export function notFoundDoc(site: Site): { path: string; html: string } {
-  return renderNotFound(site);
-}

@@ -86,7 +86,7 @@ export async function runServe(positional: string[], flags: Flags, json: boolean
   const out = envelope("serve");
   return new Promise((resolveResult, reject) => {
     const server = createPreviewServer(root, outDir, trailingSlash, collectLeads);
-    server.once("error", reject);
+    server.once("error", (error: NodeJS.ErrnoException) => reject(error.code === "EADDRINUSE" ? new Error(`Port ${port} is already in use. Pick another with --port.`) : error));
     server.listen(port, "127.0.0.1", () => {
       const address = server.address(), actualPort = typeof address === "object" && address ? address.port : port;
       const url = `http://localhost:${actualPort}/`;

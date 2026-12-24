@@ -84,7 +84,7 @@ const RUNNERS: Record<string, () => Promise<Runner>> = {
 
 async function dispatch(command: string, positional: string[], flags: Flags, json: boolean): Promise<Envelope> {
   const load = Object.hasOwn(RUNNERS, command) ? RUNNERS[command] : undefined;
-  if (!load) throw new UsageError(`unknown command "${command}".${HELP}`);
+  if (!load) throw new UsageError(`unknown command "${command}".\n\n${HELP}`);
   return (await load())(positional, flags, json);
 }
 

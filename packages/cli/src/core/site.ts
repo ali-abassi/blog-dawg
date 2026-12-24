@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { escapeAttr, escapeHtml } from "./util.js";
 import { loadConfig } from "./config.js";
 import { fileMtime, loadAuthorPages, loadDataset, loadPosts, loadStaticPages } from "./content.js";
-import { familyByName, familyTemplate, renderRow, resolveFamilies, toGeneratedRow, type FamilyDef } from "./family.js";
+import { familyTemplate, renderRow, resolveFamilies, toGeneratedRow, type FamilyDef } from "./family.js";
 import type { AuthorPage, BlogConfig, GeneratedRow, HubPageModel, Post, StaticPage } from "./types.js";
 
 export interface Site {
@@ -123,6 +123,3 @@ export function publishedHubs(site: Site): HubPageModel[] {
   return site.hubs.filter((hub) => flags.get(hub.key) === true);
 }
 
-export function familyOf(site: Site, name: string): FamilyDef {
-  return familyByName(site.families, name);
-}

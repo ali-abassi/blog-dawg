@@ -49,6 +49,7 @@ function runNewPost(root: string, flags: Flags, json: boolean, out: Envelope): E
   if (!config.authors.some((entry) => entry.id === author)) throw new UsageError("Post author must be a configured author id.");
   if (hub && !config.hubs.some((entry) => entry.key === hub)) throw new UsageError("Post hub must be a configured hub key.");
   const slug = flag(flags, "slug", slugifyText(title));
+  if (!slug) throw new UsageError("Cannot make a file name from this title; pass --slug (lowercase words joined by hyphens).");
   guardSlug(slug);
   const path = join(root, "content", "posts", `${slug}.md`);
   const body = frontmatterLines(title, author, hub, flag(flags, "template", "essay")).join("\n");

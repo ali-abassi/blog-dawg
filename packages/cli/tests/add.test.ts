@@ -126,3 +126,18 @@ it("does not add a second blog build when the host builds the blog through its o
   expect(scripts["web:build"]).toBe("vite build web && node scripts/build-blog.mjs --out web/dist");
   expect(scripts["blog:check"]).toBe("blogdawg check --root blog");
 });
+
+it("keeps Eleventy from publishing the blog's drafts and source files", () => {
+  const root = project({ "package.json": pkg({ devDependencies: { "@11ty/eleventy": "^3" }, scripts: { build: "eleventy" } }), ".eleventyignore": "drafts/\n" });
+  const run = () => spawnSync(process.execPath, [CLI, "add", root, "--origin", "https://demo.test", "--install", "skip"], { encoding: "utf8" });
+  expect(run().status).toBe(0);
+  expect(readFileSync(join(root, ".eleventyignore"), "utf8")).toBe("drafts/\nblog/\n");
+  expect(run().status).toBe(0);
+  expect(readFileSync(join(root, ".eleventyignore"), "utf8")).toBe("drafts/\nblog/\n");
+});
+
+it("warns a Jekyll site to exclude the blog source folder", () => {
+  const root = project({ "_config.yml": "title: x\n", "Gemfile": "gem 'jekyll'\n" });
+  const run = spawnSync(process.execPath, [CLI, "add", root, "--origin", "https://demo.test", "--dry-run", "--json"], { encoding: "utf8" });
+  expect((JSON.parse(run.stdout) as { warnings: string[] }).warnings.join("\n")).toContain("exclude: [blog]");
+});
