@@ -17,7 +17,17 @@ export function listMarkdown(dir: string): string[] {
     .sort();
 }
 
+/** Whether git could know anything about this folder. Outside a repository, asking it is a wasted process. */
+function underGit(dir: string): boolean {
+  if (process.env["GIT_DIR"]) return true;
+  for (let at = resolve(dir); ; at = dirname(at)) {
+    if (existsSync(join(at, ".git"))) return true;
+    if (at === dirname(at)) return false;
+  }
+}
+
 function gitLog(cwd: string, args: string[]): string {
+  if (!underGit(cwd)) return "";
   try { return execFileSync("git", ["-c", "core.quotePath=false", "log", ...args], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 256 * 1024 * 1024 }); }
   catch { return ""; }
 }

@@ -13,6 +13,7 @@ search usable without a single complete directory JSON response; its fragments a
 still downloadable public data. Update each directory that currently uses JSON:
 
 ```sh
+npm install --save-dev pagefind@1.5.2
 blogdawg config set site 'directories[0].searchProvider' '"pagefind"' --root ./blog
 blogdawg build --root ./blog --out ./dist
 blogdawg cloudflare init --root ./blog --out ./dist --name my-blog --protect-content --dry-run --json

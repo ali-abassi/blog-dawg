@@ -31,7 +31,13 @@ export class Browser {
   private next = 1;
   private pending = new Map<number, Pending>();
   private listeners: ((method: string, params: Record<string, unknown>, session: string) => void)[] = [];
-  private constructor(private child: ChildProcess, private profile: string) {}
+  private child: ChildProcess;
+  private profile: string;
+
+  private constructor(child: ChildProcess, profile: string) {
+    this.child = child;
+    this.profile = profile;
+  }
 
   static async launch(timeoutMs = 20000): Promise<Browser> {
     const binary = findChrome();
@@ -97,7 +103,17 @@ export class Browser {
 }
 
 export class Page {
-  constructor(private browser: Browser, private session: string, private width: number, private height: number) {}
+  private browser: Browser;
+  private session: string;
+  private width: number;
+  private height: number;
+
+  constructor(browser: Browser, session: string, width: number, height: number) {
+    this.browser = browser;
+    this.session = session;
+    this.width = width;
+    this.height = height;
+  }
 
   async evaluate<T>(expression: string): Promise<T> {
     const result = await this.browser.send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true }, this.session) as { result?: { value?: T }; exceptionDetails?: { text?: string } };

@@ -77,7 +77,9 @@ real queries deserve new guides, comparisons or researched categories.
 ## Segmented search and scale
 
 Set `searchProvider: "pagefind"` on a searchable directory to enable a pinned,
-managed full-text index. The global `/search/` page searches retained articles
+managed full-text index, and install the search program it needs:
+`npm install --save-dev pagefind@1.5.2` (56 MB, so it is not part of the default
+install). The global `/search/` page searches retained articles
 and opted-in listings. Directory pages restrict results to their family and
 current category, letter or curated collection. Exact facets use OR within a
 field and AND across fields; counts respect the other active selections.

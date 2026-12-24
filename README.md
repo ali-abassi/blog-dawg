@@ -4,19 +4,104 @@
 
 # Blog Dawg
 
-**The blog and directory platform built for SEO, AEO and AI agents.**
+**Add a blog to the site you already have.**
 
-Fully CLI-based, so your coding agent can run it end to end.<br>
-Fully customizable, so it looks and sounds like your brand.
-
-[See it](#see-it) · [Get started](#get-started) · [Limits](#limits) · [Docs](#docs)
+[Quick start](#quick-start) · [See it](#see-it) · [Limits](#limits) · [Docs](#docs)
 
 </div>
 
-It is for developers and small teams who already have a site, work with a coding agent, and want
-a fast static blog or directory at `/blog` without running a CMS. It builds plain files; you host them.
+One command adds a static blog at `/blog` and builds it as part of your site's own build. You write
+posts in Markdown, by hand or with a coding agent. There is no server or database to run.
+
+It is for developers whose site builds to a folder of static files: Vite, Astro, Next.js static
+export and [others](#which-sites-work). It can also build a directory, such as a list of tools.
+
+## Quick start
+
+You need Node 22.13 or newer. Blog Dawg is not on npm, so you run it from a clone.
+
+**1. Get Blog Dawg.** Clone it next to your project.
+
+```sh
+git clone https://github.com/ali-abassi/blog-dawg.git
+cd blog-dawg
+npm ci --omit=dev --prefix packages/cli
+npm run build --prefix packages/cli
+```
+
+**2. Add the blog.** Use your own folder and domain. The first command only lists the changes. The
+second makes them, runs your build and checks the result.
+
+```sh
+node packages/cli/dist/cli.js add ../my-app --origin https://my-app.com --dry-run
+node packages/cli/dist/cli.js add ../my-app --origin https://my-app.com --verify
+```
+
+On a new Vite project, the second command ends like this:
+
+```text
+✓ built in 231ms
+Blog Dawg: wrote 26 files to dist (3 pages).
+  ok     dist/blog/index.html
+  ok     dist/blog/sitemap.xml
+  ok     dist/blog/404.html
+  ok     dist/blog/llms.txt
+  ok     blogdawg check --root blog
+Next: write a post with blogdawg new post --root blog --title "..." and run npm run blog:check.
+```
+
+**3. Look at it.**
+
+```sh
+cd ../my-app
+npm run blog:serve
+```
+
+Your site is at <http://localhost:4177/> and the blog is at <http://localhost:4177/blog/>. The blog
+is empty until you publish a post.
+
+**4. Write a post.** Stop the preview with Ctrl-C, then:
+
+```sh
+npx blogdawg new post --root blog --title "My first post"
+```
+
+Edit `blog/content/posts/my-first-post.md` and delete the `draft: true` line. Then run
+`npm run build` and `npm run blog:serve` again. A published post needs at least 300 words. If it is
+shorter, the build stops and says so.
+
+`add` does not deploy anything. It puts your posts in `blog/`, adds the blog to your `build` script,
+and keeps a copy of Blog Dawg in `vendor/`, so your project does not need the clone to build.
+[Everything it changes →](docs/integration.md)
+
+The examples further down use `blogdawg`. In your project, run it as `npx blogdawg`. If your site has
+no `package.json`, run `npm link` in `packages/cli` to get the command.
+
+### Which sites work
+
+Checked on 24 December 2026 with Blog Dawg 0.14.1.
+
+| Site | Result |
+| --- | --- |
+| Vite, Astro, Eleventy, Nuxt with `nuxt generate`, Next.js with `output: "export"` and no `cacheComponents` | Added to a new starter project. The site and the blog both built. |
+| SvelteKit with `adapter-static` | Same, but a new project needs `--out build`. |
+| Gatsby, Create React App, Hugo, Jekyll | Recognised in a dry run. Not built. |
+| Next.js, Nuxt or SvelteKit running on a server | Not supported. `add` stops and says why. |
+
+### No site to hand?
+
+Build the demo blog from the clone and open <http://localhost:4177/blog/>:
+
+```sh
+node packages/cli/dist/cli.js build --root examples/demo-blog --out /tmp/blog-dawg-demo
+node packages/cli/dist/cli.js serve --root examples/demo-blog --out /tmp/blog-dawg-demo --port 4177
+```
 
 ## See it
+
+<img src="assets/demo.gif" width="960" alt="A terminal installs Blog Dawg and builds a 17-page demo blog, then a browser opens the blog and scrolls through an article">
+
+<sub>A real run of the [demo blog commands](#no-site-to-hand). Tidepool is a made-up company. Waits over 1.5 seconds are shortened.</sub>
 
 <table>
 <tr>
@@ -55,36 +140,6 @@ a fast static blog or directory at `/blog` without running a CMS. It builds plai
 
 Three templates (**Guide, Studio, Editorial**), each fully customizable. Add infographics,
 PDF downloads, listening controls, your own banners and lead forms, without building a CMS.
-
-## Get started
-
-**Node 22.12+**. No provider key needed for the local demo.
-
-```sh
-git clone https://github.com/ali-abassi/blog-dawg.git && cd blog-dawg
-npm ci --prefix packages/cli
-npm run build --prefix packages/cli
-node packages/cli/dist/cli.js build --root examples/demo-blog --out /tmp/blog-dawg-demo
-node packages/cli/dist/cli.js serve --root examples/demo-blog --out /tmp/blog-dawg-demo --port 4177
-```
-
-Open **http://localhost:4177/blog/**.
-
-### Add it to a project you already have
-
-```sh
-node packages/cli/dist/cli.js add ../my-app --origin https://my-app.com --dry-run
-node packages/cli/dist/cli.js add ../my-app --origin https://my-app.com --verify
-```
-
-One command finds the host build (Vite, Astro, Next.js export, SvelteKit, Nuxt,
-Eleventy, Gatsby, CRA, Hugo, Jekyll), puts the blog at `/blog`, keeps a copy of
-Blog Dawg inside the project so any machine can build it, wires the scripts,
-adds the sitemap to robots.txt and warns when the deploy would miss the blog.
-[How it works →](docs/integration.md)
-
-Blog Dawg is not on npm yet, so run it from this clone. To get the `blogdawg` command used in
-the examples below, run `npm link` in `packages/cli`.
 
 ## Improve an existing publication
 
