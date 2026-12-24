@@ -19,8 +19,12 @@ export function listMarkdown(dir: string): string[] {
 
 export function fileMtime(path: string, filesystemFallback = true): string {
   const absolute = resolve(path);
+  // Without the fallback the caller asks when published content last changed. The commit that
+  // first adds a file (an import, or every file in a shallow clone, the default on deploy
+  // hosts) is no such change. The author date survives a rebase; the committer date does not.
+  const changesOnly = filesystemFallback ? [] : ["--diff-filter=M"];
   try {
-    const logged = execFileSync("git", ["log", "-1", "--format=%cs", "--", absolute], {
+    const logged = execFileSync("git", ["log", "-1", "--format=%as", ...changesOnly, "--", absolute], {
       cwd: dirname(absolute), encoding: "utf8", stdio: ["ignore", "pipe", "ignore"],
     }).trim();
     if (/^\d{4}-\d{2}-\d{2}$/.test(logged)) return logged;
