@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { loadConfig } from "../core/config.js";
@@ -66,11 +66,6 @@ async function preview(root: string, flags: Flags, json: boolean): Promise<Envel
       cpSync(source, target, { recursive: true, filter: path => ![outDir, join(source, "dist"), join(source, ".blogdawg"), join(source, ".blogkit"), join(source, "dist-preview")].some(excluded => path === excluded || path.startsWith(`${excluded}/`)) });
       rewritePreview(target, config.basePath, `/${theme.id}`);
       setTheme(target, theme.id);
-
-      for (const post of loadSite(root).posts) {
-        const changed = new Date(`${post.mtime}T00:00:00Z`);
-        utimesSync(join(target, "content", "posts", `${post.slug}.md`), changed, changed);
-      }
 
       for (const post of loadSite(target).posts) {
         const file = join(target, "content", "infographics", `${post.slug}.json`);

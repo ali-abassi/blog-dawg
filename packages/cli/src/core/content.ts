@@ -17,7 +17,7 @@ export function listMarkdown(dir: string): string[] {
     .sort();
 }
 
-export function fileMtime(path: string, filesystemFallback = true): string {
+export function fileMtime(path: string): string {
   const absolute = resolve(path);
   try {
     const logged = execFileSync("git", ["log", "-1", "--format=%cs", "--", absolute], {
@@ -27,9 +27,28 @@ export function fileMtime(path: string, filesystemFallback = true): string {
   } catch {
 
   }
-  // A filesystem copy or extraction changes mtime without changing the article.
-  // Without source history there is no trustworthy content-revision date.
-  return filesystemFallback ? statSync(absolute).mtime.toISOString().slice(0, 10) : "";
+  return statSync(absolute).mtime.toISOString().slice(0, 10);
+}
+
+/** When each article was last edited after it first appeared in git, by slug, from one `git log`.
+ *  Adding a file is not an edit: a copied folder, a squashed release or a shallow CI clone adds
+ *  every article at once, whatever its real dates. */
+export function revisionDates(dir: string): Map<string, string> {
+  const dates = new Map<string, string>();
+  let log = "";
+  try {
+    log = execFileSync("git", ["log", "--diff-filter=M", "--format=@%cs", "--name-only", "--relative", "--", "."], {
+      cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 256 * 1024 * 1024,
+    });
+  } catch {
+    return dates;
+  }
+  let date = "";
+  for (const line of log.split("\n")) {
+    if (line.startsWith("@")) date = line.slice(1);
+    else if (line.endsWith(".md") && !dates.has(line.slice(0, -3))) dates.set(line.slice(0, -3), date);
+  }
+  return dates;
 }
 
 function hubRefs(fields: Map<string, string>, where: string): string[] {
@@ -91,9 +110,11 @@ export function parsePost(slug: string, source: string, where: string, mtime: st
 
 export function loadPosts(root: string, ctaHtml: string): Post[] {
   const dir = join(root, "content", "posts");
-  return listMarkdown(dir).map((slug) => {
+  const slugs = listMarkdown(dir);
+  const revised = slugs.length ? revisionDates(dir) : new Map<string, string>();
+  return slugs.map((slug) => {
     const path = join(dir, `${slug}.md`);
-    return parsePost(slug, readFileSync(path, "utf8"), `content/posts/${slug}.md`, fileMtime(path, false), ctaHtml);
+    return parsePost(slug, readFileSync(path, "utf8"), `content/posts/${slug}.md`, revised.get(slug) ?? "", ctaHtml);
   });
 }
 
