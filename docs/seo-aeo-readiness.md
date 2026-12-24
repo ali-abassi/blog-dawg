@@ -79,10 +79,6 @@ and agent access, but does not establish indexing, citations or ranking gains.
 - Identity: reuse existing author `sameAs`/profile controls; verify the real person or organization and their claims. A profile URL is not an identity verification service.
 - Human/live review: confirm content completeness, evidence accuracy, truthful dates, accessible rendered controls, real HTTP delivery, snippet policy, deployed canonical agreement, provider retrieval and actual answer/citation quality. The audit introduces no new AEO schema, universal CTR target, keyword-density rule or ranking promise.
 
-## Local verification
-
-The focused SEO/AEO, existing SEO audit/infographic, build and build-fixpoint suite passed **28 tests in five files**, after compiling the CLI. The actual compiled CLI check against `examples/showcase-blog` retained **nine pages with zero errors**. Its three articles passed the static prose/snippet/profile checks; opening-answer quality, live AI crawler access and citations remained unknown. The new CLI regression confirms that a custom template containing only metadata and utility copies is rejected. No live provider query or production-host verification was performed by this audit.
-
 ## Inspect delivery and use current AI reports
 
 Run `blogdawg seo inspect --root blog --url https://your-domain.com` for a bounded

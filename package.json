@@ -1,0 +1,10 @@
+{
+  "name": "blog-dawg-repository",
+  "private": true,
+  "description": "Repository root. The published package is packages/cli.",
+  "license": "MIT",
+  "files": [],
+  "scripts": {
+    "release": "npm ci --prefix packages/cli && npm run check --prefix packages/cli && npm publish ./packages/cli"
+  }
+}
