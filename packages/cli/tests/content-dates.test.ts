@@ -30,6 +30,8 @@ beforeAll(() => {
   git(full, ["commit", "-qm", "written"], "2026-01-05");
   post(full, "old-post", ", corrected");
   git(full, ["commit", "-qam", "corrected"], "2026-01-20", "2026-02-20");
+  post(full, "old-post", ", corrected twice");
+  git(full, ["commit", "-qam", "corrected again"], "2026-02-01", "2026-02-21");
   post(full, "new-post");
   git(full, ["add", "-A"]);
   git(full, ["commit", "-qm", "later"], "2026-03-01");
@@ -38,7 +40,7 @@ beforeAll(() => {
 afterAll(() => rmSync(scratch, { recursive: true, force: true }));
 
 it("dates a post by its last edit, not by a rebase or the commit that first added it", () => {
-  expect(dates(full)).toEqual({ "old-post": "2026-01-20", "new-post": "" });
+  expect(dates(full)).toEqual({ "old-post": "2026-02-01", "new-post": "" });
 });
 
 it("claims no content date for history a shallow clone does not have", () => {

@@ -17,23 +17,30 @@ export function listMarkdown(dir: string): string[] {
     .sort();
 }
 
-export function fileMtime(path: string, filesystemFallback = true): string {
-  const absolute = resolve(path);
-  // Without the fallback the caller asks when published content last changed. The commit that
-  // first adds a file (an import, or every file in a shallow clone, the default on deploy
-  // hosts) is no such change. The author date survives a rebase; the committer date does not.
-  const changesOnly = filesystemFallback ? [] : ["--diff-filter=M"];
-  try {
-    const logged = execFileSync("git", ["log", "-1", "--format=%as", ...changesOnly, "--", absolute], {
-      cwd: dirname(absolute), encoding: "utf8", stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(logged)) return logged;
-  } catch {
+function gitLog(cwd: string, args: string[]): string {
+  try { return execFileSync("git", ["-c", "core.quotePath=false", "log", ...args], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 256 * 1024 * 1024 }); }
+  catch { return ""; }
+}
 
+export function fileMtime(path: string): string {
+  const absolute = resolve(path);
+  const logged = gitLog(dirname(absolute), ["-1", "--format=%as", "--", absolute]).trim();
+  return /^\d{4}-\d{2}-\d{2}$/.test(logged) ? logged : statSync(absolute).mtime.toISOString().slice(0, 10);
+}
+
+// When each file in a folder was last edited, from one Git call. The commit that first adds a
+// file (an import, or every file in a shallow clone, the default on deploy hosts) is not an
+// edit, and neither is a copy that only changes the file system's date: those files are absent.
+// The author date survives a rebase; the committer date does not.
+function editDates(dir: string): Map<string, string> {
+  const dates = new Map<string, string>();
+  if (!existsSync(dir)) return dates;
+  let date = "";
+  for (const line of gitLog(dir, ["--diff-filter=M", "--relative", "--name-only", "--format=>%as", "--", "."]).split("\n")) {
+    if (line.startsWith(">")) date = line.slice(1);
+    else if (line && !dates.has(line)) dates.set(line, date);
   }
-  // A filesystem copy or extraction changes mtime without changing the article.
-  // Without source history there is no trustworthy content-revision date.
-  return filesystemFallback ? statSync(absolute).mtime.toISOString().slice(0, 10) : "";
+  return dates;
 }
 
 function hubRefs(fields: Map<string, string>, where: string): string[] {
@@ -95,9 +102,10 @@ export function parsePost(slug: string, source: string, where: string, mtime: st
 
 export function loadPosts(root: string, ctaHtml: string): Post[] {
   const dir = join(root, "content", "posts");
+  const edited = editDates(dir);
   return listMarkdown(dir).map((slug) => {
     const path = join(dir, `${slug}.md`);
-    return parsePost(slug, readFileSync(path, "utf8"), `content/posts/${slug}.md`, fileMtime(path, false), ctaHtml);
+    return parsePost(slug, readFileSync(path, "utf8"), `content/posts/${slug}.md`, edited.get(`${slug}.md`) ?? "", ctaHtml);
   });
 }
 
