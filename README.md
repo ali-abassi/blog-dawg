@@ -9,9 +9,12 @@
 Fully CLI-based, so your coding agent can run it end to end.<br>
 Fully customizable, so it looks and sounds like your brand.
 
-[See it](#see-it) · [Get started](#get-started) · [Docs](#docs)
+[See it](#see-it) · [Get started](#get-started) · [Limits](#limits) · [Docs](#docs)
 
 </div>
+
+It is for developers and small teams who already have a site, work with a coding agent, and want
+a fast static blog or directory at `/blog` without running a CMS. It builds plain files; you host them.
 
 ## See it
 
@@ -80,7 +83,8 @@ Blog Dawg inside the project so any machine can build it, wires the scripts,
 adds the sitemap to robots.txt and warns when the deploy would miss the blog.
 [How it works →](docs/integration.md)
 
-To get the `blogdawg` command everywhere, run `npm link` in `packages/cli`.
+Blog Dawg is not on npm yet, so run it from this clone. To get the `blogdawg` command used in
+the examples below, run `npm link` in `packages/cli`.
 
 ## Improve an existing publication
 
@@ -142,14 +146,14 @@ generated and then inspected for text, defects and relevance. [Autopilot →](do
 The `skills/` folder holds two agent skills, `blogdawg` and `blogdawg-brand`. Copy them into
 your coding agent's skills folder so it knows how to run the blog.
 
-<details>
-<summary>Before you ship</summary>
+## Limits
 
-Good infrastructure supports good content; it does not guarantee rankings or AI citations.
-Production forms need your endpoint. Cloudflare setup prepares files; it does not
-deploy or enable anti-scraping rules. Public content remains copyable.
-
-</details>
+- Good infrastructure supports good content; it does not guarantee rankings or AI citations.
+- The CLI is the only editor. There is no web admin, and comments are not built in.
+- Autopilot, citation checks and generated covers call paid providers with your own keys. Search
+  Console needs your Google access. Everything else runs locally without a key.
+- Production forms need your endpoint. Cloudflare setup prepares files; it does not deploy or
+  enable anti-scraping rules. Public content remains copyable.
 
 ## Contributing
 
