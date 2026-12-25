@@ -37,7 +37,7 @@ export function readText(path: string): string | null {
 function firstConfig(dir: string, stem: string): { path: string; text: string } | null {
   for (const ext of CONFIG_EXT) {
     const path = join(dir, `${stem}.config.${ext}`), text = readText(path);
-    if (text !== null) return { path, text };
+    if (text !== null) return { path, text: withoutComments(text) };
   }
   return null;
 }
@@ -48,9 +48,10 @@ function stringOption(text: string | undefined | null, key: string): string | nu
   return match ? match[1]! : null;
 }
 
-// Comments are dropped so a commented-out setting is not read as a live one. Strings are kept whole.
+// Comments are dropped so a commented-out setting is not read as a live one. Strings are kept whole,
+// and an escaped slash belongs to a regular expression ("/\\/*$/"), not to a comment.
 function withoutComments(text: string): string {
-  return text.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (_, kept: string | undefined) => kept ?? " ");
+  return text.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|(?<!\\)\/\/[^\n]*|(?<!\\)\/\*[\s\S]*?\*\//g, (_, kept: string | undefined) => kept ?? " ");
 }
 
 export function toPosix(path: string): string {
@@ -134,17 +135,17 @@ function viteHost(project: string, script: string): Partial<HostInfo> {
 }
 
 function nextHost(project: string, outGiven: boolean): Partial<HostInfo> {
-  const config = firstConfig(project, "next"), text = withoutComments(config?.text ?? "");
+  const config = firstConfig(project, "next"), text = config?.text ?? "";
   const exported = /\boutput\s*:\s*["'`]export["'`]/.test(text);
   // Today's create-next-app turns cacheComponents on, and `next build` rejects it with a static export.
-  if (config && /\bcacheComponents\s*:\s*true\b/.test(text) && (exported || !outGiven)) {
+  if (config && !outGiven && /\bcacheComponents\s*:\s*true\b/.test(text)) {
     const name = basename(config.path);
     const steps = [
       "set cacheComponents: false",
       ...(/\bpartialPrefetching\s*:\s*true\b/.test(text) ? ["remove partialPrefetching (it requires cacheComponents)"] : []),
       ...(exported ? [] : ['add output: "export"']),
     ];
-    return { blocked: `${name} sets cacheComponents: true, which Next.js cannot combine with the static export (output: "export") that the blog is added to. In ${name}, ${steps.join(", ")}, then run add again.${exported ? "" : " To keep cacheComponents, host the blog on its own and proxy /blog to it."}` };
+    return { blocked: `${name} sets cacheComponents: true, which Next.js cannot combine with the static export (output: "export") that the blog is added to. In ${name}, ${steps.join(", ")}, then run add again.${exported ? "" : " To keep cacheComponents, host the blog on its own and proxy /blog to it."} If it is off in the build you publish, pass --out <folder>.` };
   }
   if (!exported) return { unsupported: "Next.js without `output: \"export\"` serves pages from a server, so there is no static folder to add the blog to. Add `output: \"export\"` to next.config, or host the blog on its own (blogdawg build + any static host) and proxy /blog to it." };
   const distDir = stringOption(text, "distDir");
@@ -154,14 +155,16 @@ function nextHost(project: string, outGiven: boolean): Partial<HostInfo> {
 // SvelteKit 3 takes its config from the sveltekit() plugin in vite.config; older projects use
 // svelte.config. When vite.config names an adapter, SvelteKit uses that one.
 function svelteHost(project: string): Partial<HostInfo> {
-  const vite = withoutComments(firstConfig(project, "vite")?.text ?? "");
+  const vite = firstConfig(project, "vite")?.text ?? "";
   const inVite = /["'](@sveltejs\/adapter-[\w-]+|svelte-adapter-[\w-]+)["']/.test(vite);
   const config = inVite ? vite : withoutComments(readText(join(project, "svelte.config.js")) ?? readText(join(project, "svelte.config.mjs")) ?? readText(join(project, "svelte.config.ts")) ?? "");
   if (!/adapter-static/.test(config)) return { unsupported: "SvelteKit without @sveltejs/adapter-static runs on a server. Switch to adapter-static, or host the blog separately and proxy /blog to it." };
   // vite.config holds other plugins' options too, so there only the adapter call's `pages` counts.
   const name = /\bimport\s+(\w+)\s+from\s+["']@sveltejs\/adapter-static["']/.exec(config)?.[1] ?? "adapter";
-  const options = inVite ? new RegExp(`\\b${name}\\s*\\(\\s*\\{([^}]*)\\}`).exec(config)?.[1] : config;
-  return { outDir: stringOption(options, "pages") ?? "build", publicDir: "static", evidence: [`${inVite ? "vite.config" : "svelte.config"} uses adapter-static`] };
+  const options = inVite ? new RegExp(`\\b${name}\\s*\\(\\s*(\\)|\\{[^}]*\\})`).exec(config)?.[1] : config;
+  // `pages` set to something other than a plain string cannot be read here: add then asks for --out.
+  const unreadable = options === undefined || /\bpages\s*[:,}]/.test(options);
+  return { outDir: stringOption(options, "pages") ?? (unreadable ? null : "build"), publicDir: "static", evidence: [`${inVite ? "vite.config" : "svelte.config"} uses adapter-static`] };
 }
 
 function nuxtHost(script: string): Partial<HostInfo> {

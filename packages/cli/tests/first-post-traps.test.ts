@@ -25,8 +25,8 @@ function freshBlog(): string {
   return join(root, "blog");
 }
 
-function newPost(root: string, title: string): void {
-  const args = parseArgs(["post", "--title", title, "--root", root]);
+function newPost(root: string, title: string, template = "essay"): void {
+  const args = parseArgs(["post", "--title", title, "--template", template, "--root", root]);
   expect(runNew(args.positional, args.flags, true).ok).toBe(true);
 }
 
@@ -45,35 +45,41 @@ function clock(tz: string, instant: string): void {
   vi.useFakeTimers({ toFake: ["Date"], now: new Date(instant) });
 }
 
-it("warns about an unknown author on a draft and fails on a published post", () => {
+it("warns about an unknown author or hub on a draft and fails on a published post", () => {
   const root = freshBlog(), file = join(root, "blog.config.json");
   const config = JSON.parse(readFileSync(file, "utf8"));
   config.authors = [{ id: "ann", name: "Ann", bio: "Ann writes." }];
+  config.hubs = [{ key: "category/boats", name: "Boats", blurb: "All about boats.", published: true }];
   writeFileSync(file, JSON.stringify(config));
 
   const draft = check(root);
   expect(draft.errors).toEqual([]);
   expect(draft.ok).toBe(true);
   expect(draft.warnings).toContainEqual(expect.stringMatching(/^SCHEMA .*hello-world.*author "team" is not in blog\.config\.json/));
+  expect(draft.warnings).toContainEqual(expect.stringMatching(/^SCHEMA .*hello-world.*hub "category\/guides" is not in blog\.config\.json/));
 
   publish(root, "hello-world");
   const published = check(root);
   expect(published.ok).toBe(false);
   expect(published.errors).toContainEqual(expect.objectContaining({ code: "SCHEMA", message: 'author "team" is not in blog.config.json.' }));
+  expect(published.errors).toContainEqual(expect.objectContaining({ code: "SCHEMA", message: 'hub "category/guides" is not in blog.config.json.' }));
   expect(published.warnings.filter((warning) => warning.startsWith("SCHEMA"))).toEqual([]);
 });
 
-it("warns when a post is published with the scaffold description", () => {
+it("warns when a post is published with scaffold text", () => {
   const root = freshBlog(), placeholder = () => check(root).warnings.filter((warning) => warning.startsWith("PLACEHOLDER"));
-  newPost(root, "Harbour log");
+  const edit = (slug: string, from: RegExp, to: string) => { const file = postFile(root, slug); writeFileSync(file, readFileSync(file, "utf8").replace(from, to)); };
+  newPost(root, "Harbour log", "how-to");
   expect(placeholder()).toEqual([]);
 
   publish(root, "harbour-log");
-  expect(placeholder()).toEqual([expect.stringContaining("harbour-log")]);
-
-  const file = postFile(root, "harbour-log");
-  writeFileSync(file, readFileSync(file, "utf8").replace(/^description: .+$/m, "description: Which boats came home, night by night."));
+  expect(placeholder()).toEqual([expect.stringMatching(/harbour-log.*description/), expect.stringMatching(/harbour-log.*howMade/)]);
+  edit("harbour-log", /^description: .+$/m, "description: Which boats came home, night by night.");
+  edit("harbour-log", /^howMade: .+$/m, "howMade: Counted from the harbour wall every evening.");
   expect(placeholder()).toEqual([]);
+
+  publish(root, "hello-world");
+  expect(placeholder()).toEqual([expect.stringMatching(/hello-world.*description/)]);
 });
 
 it("dates new posts by the writer's own calendar", () => {
@@ -94,4 +100,13 @@ it("accepts a local date that UTC has not reached, here and on a build host in U
   const file = postFile(morning, "hello-world");
   writeFileSync(file, readFileSync(file, "utf8").replace("date: 2026-03-11", "date: 2026-03-12"));
   expect(check(morning).errors.map((error) => error.code)).toEqual(["STALE-DATE"]);
+});
+
+it("accepts a date from the hour the first time zone (UTC+14) reaches it", () => {
+  clock("Pacific/Kiritimati", "2026-03-10T10:01:00Z"); // 00:01 on the 11th
+  const root = freshBlog();
+  expect(dateOf(root, "hello-world")).toBe("2026-03-11");
+  expect(check(root).errors).toEqual([]);
+  vi.setSystemTime(new Date("2026-03-10T09:59:00Z"));
+  expect(check(root).errors.map((error) => error.code)).toEqual(["STALE-DATE"]);
 });

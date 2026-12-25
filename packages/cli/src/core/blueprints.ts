@@ -1,4 +1,7 @@
+// Text that init and new post write for the author to replace; check warns when it is published.
 export const PLACEHOLDER_DESCRIPTION = "One honest sentence about what this post delivers.";
+export const SAMPLE_DESCRIPTION = "The first post on this Blog Dawg publication, and how it was built.";
+export const PLACEHOLDER_HOW_MADE = "Describe your actual research or testing method before publishing.";
 
 export const ARTICLE_BLUEPRINTS: Record<string, string[]> = {
   essay: ["The answer in brief", "The evidence", "A worked example", "Limits and alternatives", "What to do next"],

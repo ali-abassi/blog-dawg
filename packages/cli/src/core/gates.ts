@@ -1,5 +1,5 @@
 import { existsSync, statSync } from "node:fs";
-import { PLACEHOLDER_DESCRIPTION } from "./blueprints.js";
+import { PLACEHOLDER_DESCRIPTION, PLACEHOLDER_HOW_MADE, SAMPLE_DESCRIPTION } from "./blueprints.js";
 import { localCoverFile } from "./cover.js";
 import { canonicalPath, pagePath } from "./urls.js";
 import { tokensOf } from "./util.js";
@@ -288,11 +288,17 @@ function refIssues(keys: string[], known: Set<string>, where: string, kind: stri
   return issues;
 }
 
-function postSchemaIssues(post: Post, authorIds: Set<string>, hubKeys: Set<string>): GateIssue[] {
-  const issues = [
-    ...(post.draft ? [] : refIssues(post.authors, authorIds, post.slug, "author")),
-    ...refIssues([...post.hubs, post.cluster].filter((key) => key !== "guides"), hubKeys, post.slug, "hub"),
+function postRefIssues(site: Site, post: Post): GateIssue[] {
+  const hubs = [...post.hubs, post.cluster].filter((key) => key !== "guides");
+  return [
+    ...refIssues(post.authors, new Set(site.config.authors.map((author) => author.id)), post.slug, "author"),
+    ...refIssues(hubs, new Set(site.config.hubs.map((hub) => hub.key)), post.slug, "hub"),
   ];
+}
+
+// An unknown author or hub on a draft is a warning (contentWarnings): it stops nothing yet.
+function postSchemaIssues(site: Site, post: Post): GateIssue[] {
+  const issues = post.draft ? [] : postRefIssues(site, post);
   if (post.title === "" || post.description === "") issues.push(issue("SCHEMA", post.slug, "needs title + description for its BlogPosting markup."));
   return issues;
 }
@@ -304,10 +310,9 @@ function rowSchemaIssues(row: GeneratedRow, hubKeys: Set<string>): GateIssue[] {
 }
 
 function schemaInputGate(site: Site): GateIssue[] {
-  const authorIds = new Set(site.config.authors.map((author) => author.id));
   const hubKeys = new Set(site.config.hubs.map((hub) => hub.key));
   return [
-    ...site.posts.flatMap((post) => postSchemaIssues(post, authorIds, hubKeys)),
+    ...site.posts.flatMap((post) => postSchemaIssues(site, post)),
     ...site.rows.flatMap((row) => rowSchemaIssues(row, hubKeys)),
   ];
 }
@@ -404,8 +409,10 @@ function howMadeWarning(post: Post): GateIssue[] {
 }
 
 function placeholderWarning(post: Post): GateIssue[] {
-  if (post.description !== PLACEHOLDER_DESCRIPTION) return [];
-  return [issue("PLACEHOLDER", post.slug, "description is still the scaffold text; say what this post delivers.")];
+  const issues: GateIssue[] = [];
+  if ([PLACEHOLDER_DESCRIPTION, SAMPLE_DESCRIPTION].includes(post.description)) issues.push(issue("PLACEHOLDER", post.slug, "description is still the scaffold text; say what this post delivers."));
+  if (post.howMade === PLACEHOLDER_HOW_MADE) issues.push(issue("PLACEHOLDER", post.slug, "howMade is still the scaffold text; say how you made this post."));
+  return issues;
 }
 
 function postWarnings(site: Site, post: Post): GateIssue[] {
@@ -425,9 +432,8 @@ function hubWarnings(hub: { key: string; posts: Post[]; rows: GeneratedRow[] }):
 }
 
 function contentWarnings(site: Site): GateIssue[] {
-  const authorIds = new Set(site.config.authors.map((author) => author.id));
   return [
-    ...site.posts.flatMap((post) => post.draft ? refIssues(post.authors, authorIds, post.slug, "author") : []),
+    ...site.posts.flatMap((post) => post.draft ? postRefIssues(site, post) : []),
     ...site.posts.flatMap((post) => postWarnings(site, post)),
     ...site.authors.flatMap(authorWarnings),
     ...site.hubs.flatMap(hubWarnings),

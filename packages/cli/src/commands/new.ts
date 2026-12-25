@@ -1,4 +1,4 @@
-import { PLACEHOLDER_DESCRIPTION, articleBlueprint } from "../core/blueprints.js";
+import { PLACEHOLDER_DESCRIPTION, PLACEHOLDER_HOW_MADE, articleBlueprint } from "../core/blueprints.js";
 import { join } from "node:path";
 import { loadDataset, parseDatasetJson } from "../core/content.js";
 import { familyByName, familyTemplate, renderRow, resolveFamilies } from "../core/family.js";
@@ -27,7 +27,7 @@ function frontmatterLines(title: string, author: string, hub: string, template: 
     ...authorLine,
     ...hubLine,
     `template: ${template}`,
-    ...(template === "essay" ? [] : ["howMade: Describe your actual research or testing method before publishing."]),
+    ...(template === "essay" ? [] : [`howMade: ${PLACEHOLDER_HOW_MADE}`]),
     "draft: true",
     "---",
     "",

@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { hasFlag, flag, resolveRoot, envelope, say, UsageError, type Envelope, type Flags } from "./shared.js";
 import { loadConfig } from "../core/config.js";
+import { SAMPLE_DESCRIPTION } from "../core/blueprints.js";
 import { localDate } from "../core/util.js";
 import { commandFlags, outputSafety } from "./io.js";
 
@@ -19,7 +20,7 @@ function configFile(site: string, origin: string, basePath: string, theme: strin
 function helloPost(today: string): string {
   return `---
 title: Hello, world
-description: The first post on this Blog Dawg publication, and how it was built.
+description: ${SAMPLE_DESCRIPTION}
 date: ${today}
 author: team
 hubs: category/guides

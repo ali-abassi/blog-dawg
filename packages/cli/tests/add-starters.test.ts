@@ -42,6 +42,14 @@ it("reads the SvelteKit adapter from vite.config", () => {
   expect(detectHost(unrelated).outDir).toBe("build");
 });
 
+it("asks for --out when the SvelteKit output folder is not written in the adapter call", () => {
+  for (const call of ["adapter(out)", "adapter({ pages: out })", "adapter({ pages })"]) {
+    const root = project({ "package.json": sveltePkg, "vite.config.ts": `const out = 'site', pages = out;\n${viteConfig("adapter-static", call)}` });
+    expect(detectHost(root).outDir, call).toBe(null);
+    expect(add(root, "--dry-run").result.errors[0]!.message).toContain("Pass --out <folder>");
+  }
+});
+
 it("still reads the SvelteKit adapter from svelte.config", () => {
   const root = project({
     "package.json": sveltePkg,
@@ -75,17 +83,34 @@ it("stops at the Next.js starter's cacheComponents with one message and writes n
   expect(result.errors).toHaveLength(1);
   const message = result.errors[0]!.message;
   for (const part of ["next.config.ts", "cacheComponents: false", "remove partialPrefetching", 'add output: "export"']) expect(message).toContain(part);
-  expect(message).not.toContain("--out");
+  expect(message).toContain("--out");
   expect(readFileSync(join(root, "next.config.ts"), "utf8")).toBe(nextConfig(starter));
   expect(readFileSync(join(root, "package.json"), "utf8")).toBe(nextPkg);
   expect(existsSync(join(root, "blog"))).toBe(false);
 });
 
-it("does not let --out skip the cacheComponents stop on a static export", () => {
+it("stops on a static export with cacheComponents, and --out says the setting is off in this build", () => {
   const root = project({ "package.json": nextPkg, "next.config.ts": nextConfig(`  output: "export",\n${starter}`) });
-  const { status, result } = add(root, "--out", "out");
+  const { status, result } = add(root);
   expect(status).toBe(1);
   expect(result.errors[0]!.message).not.toContain('add output: "export"');
+  const either = project({ "package.json": nextPkg, "next.config.ts": nextConfig('  ...(process.env.STATIC === "1" ? { output: "export" } : { cacheComponents: true }),') });
+  expect(detectHost(either).blocked).toContain("--out");
+  expect(detectHost(either, { out: "out" })).toMatchObject({ outDir: "out", blocked: null, unsupported: null });
+});
+
+it("does not take a slash in a regular expression for the start of a comment", () => {
+  for (const strip of [String.raw`.replace(/\/*$/, "")`, String.raw`.replace(/^https?:\/\//, "")`]) {
+    const next = project({ "package.json": nextPkg, "next.config.ts": nextConfig(`  basePath: (process.env.BASE ?? "")${strip},\n  output: "export", distDir: "site",\n  /* more options */`) });
+    expect(detectHost(next), strip).toMatchObject({ outDir: "site", unsupported: null });
+    const svelte = project({ "package.json": sveltePkg, "svelte.config.js": `import adapter from '@sveltejs/adapter-static';\nexport default { kit: { paths: { base: (process.env.BASE ?? "")${strip} }, adapter: adapter({ pages: "site" }), /* links */ } };\n` });
+    expect(detectHost(svelte), strip).toMatchObject({ outDir: "site", unsupported: null });
+  }
+});
+
+it("ignores a commented-out output folder in vite.config", () => {
+  const root = project({ "package.json": JSON.stringify({ scripts: { build: "vite build" }, devDependencies: { vite: "8" } }), "vite.config.ts": "export default {\n  // build: { outDir: 'old' },\n  build: { /* outDir: 'older', */ outDir: 'site' },\n};\n" });
+  expect(detectHost(root).outDir).toBe("site");
 });
 
 it("accepts the fixed Next.js config and ignores a commented-out cacheComponents", () => {
