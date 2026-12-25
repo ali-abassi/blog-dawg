@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { hasFlag, flag, resolveRoot, envelope, say, UsageError, type Envelope, type Flags } from "./shared.js";
 import { loadConfig } from "../core/config.js";
+import { localDate } from "../core/util.js";
 import { commandFlags, outputSafety } from "./io.js";
 
 function configFile(site: string, origin: string, basePath: string, theme: string): string {
@@ -105,10 +106,9 @@ export function runInit(positional: string[], flags: Flags, json: boolean): Enve
 const SCAFFOLD_DIRS = ["content/posts", "content/pages", "content/data", "content/generated", "authors", "templates", "static"];
 
 function scaffoldFiles(site: string, origin: string, basePath: string, theme: string): Record<string, string> {
-  const today = new Date().toISOString().slice(0, 10);
   return {
     "blog.config.json": configFile(site, origin, basePath, theme),
-    "content/posts/hello-world.md": helloPost(today),
+    "content/posts/hello-world.md": helloPost(localDate()),
     "content/pages/about.md": aboutPage(),
     "authors/team.md": authorFile(site),
     "static/favicon.svg": favicon(),

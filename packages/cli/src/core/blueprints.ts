@@ -1,3 +1,5 @@
+export const PLACEHOLDER_DESCRIPTION = "One honest sentence about what this post delivers.";
+
 export const ARTICLE_BLUEPRINTS: Record<string, string[]> = {
   essay: ["The answer in brief", "The evidence", "A worked example", "Limits and alternatives", "What to do next"],
   "how-to": ["The result you will achieve", "What you need before starting", "Step 1: Establish the starting point", "Step 2: Complete the task", "Step 3: Verify the result", "Common mistakes and fixes", "What to do next"],

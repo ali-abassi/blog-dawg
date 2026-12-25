@@ -1,4 +1,5 @@
 import { existsSync, statSync } from "node:fs";
+import { PLACEHOLDER_DESCRIPTION } from "./blueprints.js";
 import { localCoverFile } from "./cover.js";
 import { canonicalPath, pagePath } from "./urls.js";
 import { tokensOf } from "./util.js";
@@ -289,7 +290,7 @@ function refIssues(keys: string[], known: Set<string>, where: string, kind: stri
 
 function postSchemaIssues(post: Post, authorIds: Set<string>, hubKeys: Set<string>): GateIssue[] {
   const issues = [
-    ...refIssues(post.authors, authorIds, post.slug, "author"),
+    ...(post.draft ? [] : refIssues(post.authors, authorIds, post.slug, "author")),
     ...refIssues([...post.hubs, post.cluster].filter((key) => key !== "guides"), hubKeys, post.slug, "hub"),
   ];
   if (post.title === "" || post.description === "") issues.push(issue("SCHEMA", post.slug, "needs title + description for its BlogPosting markup."));
@@ -353,7 +354,9 @@ function staleIssues(post: Post, today: string): GateIssue[] {
 }
 
 function staleGate(site: Site): GateIssue[] {
-  const today = new Date().toISOString().slice(0, 10);
+  // Posts carry the writer's local date, and a build host may run in another zone: a date is
+  // in the future only when no zone (up to UTC+14) has reached it.
+  const today = new Date(Date.now() + 14 * 3600000).toISOString().slice(0, 10);
   return site.posts.flatMap((post) => staleIssues(post, today));
 }
 
@@ -400,9 +403,14 @@ function howMadeWarning(post: Post): GateIssue[] {
   return [issue("NO-HOWMADE", post.slug, "templated post without a howMade method note.")];
 }
 
+function placeholderWarning(post: Post): GateIssue[] {
+  if (post.description !== PLACEHOLDER_DESCRIPTION) return [];
+  return [issue("PLACEHOLDER", post.slug, "description is still the scaffold text; say what this post delivers.")];
+}
+
 function postWarnings(site: Site, post: Post): GateIssue[] {
   if (post.draft || post.noindex) return [];
-  return [...coverWarning(post), ...coverPerformanceWarning(site, post), ...howMadeWarning(post)];
+  return [...coverWarning(post), ...coverPerformanceWarning(site, post), ...howMadeWarning(post), ...placeholderWarning(post)];
 }
 
 function authorWarnings(author: { id: string; avatar: string; bio: string }): GateIssue[] {
@@ -417,7 +425,9 @@ function hubWarnings(hub: { key: string; posts: Post[]; rows: GeneratedRow[] }):
 }
 
 function contentWarnings(site: Site): GateIssue[] {
+  const authorIds = new Set(site.config.authors.map((author) => author.id));
   return [
+    ...site.posts.flatMap((post) => post.draft ? refIssues(post.authors, authorIds, post.slug, "author") : []),
     ...site.posts.flatMap((post) => postWarnings(site, post)),
     ...site.authors.flatMap(authorWarnings),
     ...site.hubs.flatMap(hubWarnings),
