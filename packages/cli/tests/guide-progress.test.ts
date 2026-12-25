@@ -9,8 +9,10 @@ import { runBuild } from "../src/commands/build.js";
 import { createPreviewServer } from "../src/commands/serve.js";
 
 it("ships Guide's optional timeline as a correctly served local asset and preserves a script-free setting", async () => {
-  const root = new URL("./fixtures/site", import.meta.url).pathname;
-  const site = loadSite(root), out = mkdtempSync(join(tmpdir(), "blogdawg-guide-progress-"));
+  const temp = mkdtempSync(join(tmpdir(), "blogdawg-guide-progress-")), root = join(temp, "site"), out = join(temp, "out");
+  // Building writes state into the site folder, and other tests copy the shared one meanwhile.
+  cpSync(new URL("./fixtures/site", import.meta.url).pathname, root, { recursive: true });
+  const site = loadSite(root);
   site.config.theme = "guide";
   for (const post of site.posts) post.mtime = post.updated;
   const server = createPreviewServer(root, out, true);
@@ -45,7 +47,7 @@ it("ships Guide's optional timeline as a correctly served local asset and preser
   } finally {
     server.closeAllConnections();
     await new Promise<void>(done => server.close(() => done()));
-    rmSync(out, { recursive: true, force: true });
+    rmSync(temp, { recursive: true, force: true });
   }
 });
 
