@@ -185,9 +185,10 @@ export function runAdd(positional: string[], flags: Flags, json: boolean): Envel
   if (!["vendor", "skip"].includes(install)) throw new UsageError("--install is vendor (keep a copy of Blog Dawg in the project, the default) or skip (use a blogdawg already on PATH).");
   const dryRun = hasFlag(flags, "dry-run"), out = envelope("add");
   const host = detectHost(project, { out: flag(flags, "out") || undefined, script: flag(flags, "script") || undefined });
-  if (host.unsupported) {
+  const stop = host.blocked ?? (host.unsupported && `${host.unsupported} If the site does produce a static folder, pass --out <folder>.`);
+  if (stop) {
     out.ok = false;
-    out.errors.push({ code: "UNSUPPORTED-HOST", message: `${host.unsupported} If the site does produce a static folder, pass --out <folder>.`, path: project });
+    out.errors.push({ code: "UNSUPPORTED-HOST", message: stop, path: project });
     out.data = { host };
     say(json, `blogdawg: ${out.errors[0]!.message}`);
     return out;

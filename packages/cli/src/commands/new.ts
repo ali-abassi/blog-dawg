@@ -1,4 +1,4 @@
-import { articleBlueprint } from "../core/blueprints.js";
+import { PLACEHOLDER_DESCRIPTION, PLACEHOLDER_HOW_MADE, articleBlueprint } from "../core/blueprints.js";
 import { join } from "node:path";
 import { loadDataset, parseDatasetJson } from "../core/content.js";
 import { familyByName, familyTemplate, renderRow, resolveFamilies } from "../core/family.js";
@@ -6,7 +6,7 @@ import { contentGates } from "../core/gates.js";
 import { loadConfig } from "../core/config.js";
 import { loadSite, themeDir } from "../core/site.js";
 import { canonicalPath, pagePath } from "../core/urls.js";
-import { slugifyText } from "../core/util.js";
+import { localDate, slugifyText } from "../core/util.js";
 import type { DataRecord } from "../core/types.js";
 import { UsageError, envelope, flag, requireFlag, resolveRoot, say, type Envelope, type Flags } from "./shared.js";
 
@@ -22,12 +22,12 @@ function frontmatterLines(title: string, author: string, hub: string, template: 
   return [
     "---",
     `title: ${title}`,
-    "description: One honest sentence about what this post delivers.",
-    `date: ${today()}`,
+    `description: ${PLACEHOLDER_DESCRIPTION}`,
+    `date: ${localDate()}`,
     ...authorLine,
     ...hubLine,
     `template: ${template}`,
-    ...(template === "essay" ? [] : ["howMade: Describe your actual research or testing method before publishing."]),
+    ...(template === "essay" ? [] : [`howMade: ${PLACEHOLDER_HOW_MADE}`]),
     "draft: true",
     "---",
     "",

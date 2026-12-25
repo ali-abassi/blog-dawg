@@ -3,6 +3,8 @@ import { tmpdir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { hasFlag, flag, resolveRoot, envelope, say, UsageError, type Envelope, type Flags } from "./shared.js";
 import { loadConfig } from "../core/config.js";
+import { SAMPLE_DESCRIPTION } from "../core/blueprints.js";
+import { localDate } from "../core/util.js";
 import { commandFlags, outputSafety } from "./io.js";
 
 function configFile(site: string, origin: string, basePath: string, theme: string): string {
@@ -18,7 +20,7 @@ function configFile(site: string, origin: string, basePath: string, theme: strin
 function helloPost(today: string): string {
   return `---
 title: Hello, world
-description: The first post on this Blog Dawg publication, and how it was built.
+description: ${SAMPLE_DESCRIPTION}
 date: ${today}
 author: team
 hubs: category/guides
@@ -26,7 +28,8 @@ draft: true
 ---
 
 Welcome. This post was scaffolded by \`blogdawg init\` — replace it with
-something your readers will bookmark, then drop \`draft: true\`.
+something your readers will bookmark, then drop \`draft: true\`. A published
+post needs at least 300 words; a shorter one stops the build.
 
 ## Frequently asked questions
 
@@ -104,10 +107,9 @@ export function runInit(positional: string[], flags: Flags, json: boolean): Enve
 const SCAFFOLD_DIRS = ["content/posts", "content/pages", "content/data", "content/generated", "authors", "templates", "static"];
 
 function scaffoldFiles(site: string, origin: string, basePath: string, theme: string): Record<string, string> {
-  const today = new Date().toISOString().slice(0, 10);
   return {
     "blog.config.json": configFile(site, origin, basePath, theme),
-    "content/posts/hello-world.md": helloPost(today),
+    "content/posts/hello-world.md": helloPost(localDate()),
     "content/pages/about.md": aboutPage(),
     "authors/team.md": authorFile(site),
     "static/favicon.svg": favicon(),

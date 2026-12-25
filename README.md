@@ -83,8 +83,7 @@ Checked on 24 December 2026 with Blog Dawg 0.14.1.
 
 | Site | Result |
 | --- | --- |
-| Vite, Astro, Eleventy, Nuxt with `nuxt generate`, Next.js with `output: "export"` and no `cacheComponents` | Added to a new starter project. The site and the blog both built. |
-| SvelteKit with `adapter-static` | Same, but a new project needs `--out build`. |
+| Vite, Astro, Eleventy, SvelteKit with `adapter-static`, Nuxt with `nuxt generate`, Next.js with `output: "export"` and no `cacheComponents` | Added to a new starter project. The site and the blog both built. |
 | Gatsby, Create React App, Hugo, Jekyll | Recognised in a dry run. Not built. |
 | Next.js, Nuxt or SvelteKit running on a server | Not supported. `add` stops and says why. |
 

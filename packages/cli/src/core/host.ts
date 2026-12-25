@@ -1,7 +1,7 @@
 // Reads a host project (framework, build output, deploy target, robots.txt) so `blogdawg add`
 // can wire a publication into it. Detection only reads files; nothing here writes.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, posix, relative, resolve, sep } from "node:path";
+import { basename, join, posix, relative, resolve, sep } from "node:path";
 
 export type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
 
@@ -15,6 +15,8 @@ export interface HostInfo {
   hasPackageJson: boolean;
   evidence: string[];
   unsupported: string | null;
+  // A setting that stops the host build itself, so --out cannot work around it.
+  blocked: string | null;
 }
 
 export interface Hosting {
@@ -35,7 +37,7 @@ export function readText(path: string): string | null {
 function firstConfig(dir: string, stem: string): { path: string; text: string } | null {
   for (const ext of CONFIG_EXT) {
     const path = join(dir, `${stem}.config.${ext}`), text = readText(path);
-    if (text !== null) return { path, text };
+    if (text !== null) return { path, text: withoutComments(text) };
   }
   return null;
 }
@@ -44,6 +46,12 @@ function stringOption(text: string | undefined | null, key: string): string | nu
   if (!text) return null;
   const match = new RegExp(`\\b${key}\\s*:\\s*["'\`]([^"'\`]+)["'\`]`).exec(text);
   return match ? match[1]! : null;
+}
+
+// Comments are dropped so a commented-out setting is not read as a live one. Strings are kept whole,
+// and an escaped slash belongs to a regular expression ("/\\/*$/"), not to a comment.
+function withoutComments(text: string): string {
+  return text.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|(?<!\\)\/\/[^\n]*|(?<!\\)\/\*[\s\S]*?\*\//g, (_, kept: string | undefined) => kept ?? " ");
 }
 
 export function toPosix(path: string): string {
@@ -126,18 +134,37 @@ function viteHost(project: string, script: string): Partial<HostInfo> {
   return { outDir: rel(project, resolve(viteRoot, outDir)), publicDir: rel(project, resolve(viteRoot, publicDir)), evidence };
 }
 
-function nextHost(project: string): Partial<HostInfo> {
-  const config = firstConfig(project, "next");
-  const exported = /\boutput\s*:\s*["'`]export["'`]/.test(config?.text ?? "");
+function nextHost(project: string, outGiven: boolean): Partial<HostInfo> {
+  const config = firstConfig(project, "next"), text = config?.text ?? "";
+  const exported = /\boutput\s*:\s*["'`]export["'`]/.test(text);
+  // Today's create-next-app turns cacheComponents on, and `next build` rejects it with a static export.
+  if (config && !outGiven && /\bcacheComponents\s*:\s*true\b/.test(text)) {
+    const name = basename(config.path);
+    const steps = [
+      "set cacheComponents: false",
+      ...(/\bpartialPrefetching\s*:\s*true\b/.test(text) ? ["remove partialPrefetching (it requires cacheComponents)"] : []),
+      ...(exported ? [] : ['add output: "export"']),
+    ];
+    return { blocked: `${name} sets cacheComponents: true, which Next.js cannot combine with the static export (output: "export") that the blog is added to. In ${name}, ${steps.join(", ")}, then run add again.${exported ? "" : " To keep cacheComponents, host the blog on its own and proxy /blog to it."} If it is off in the build you publish, pass --out <folder>.` };
+  }
   if (!exported) return { unsupported: "Next.js without `output: \"export\"` serves pages from a server, so there is no static folder to add the blog to. Add `output: \"export\"` to next.config, or host the blog on its own (blogdawg build + any static host) and proxy /blog to it." };
-  const distDir = stringOption(config?.text, "distDir");
+  const distDir = stringOption(text, "distDir");
   return { outDir: distDir ?? "out", publicDir: "public", evidence: ["next.config sets output: \"export\""] };
 }
 
+// SvelteKit 3 takes its config from the sveltekit() plugin in vite.config; older projects use
+// svelte.config. When vite.config names an adapter, SvelteKit uses that one.
 function svelteHost(project: string): Partial<HostInfo> {
-  const config = readText(join(project, "svelte.config.js")) ?? readText(join(project, "svelte.config.mjs")) ?? readText(join(project, "svelte.config.ts")) ?? "";
+  const vite = firstConfig(project, "vite")?.text ?? "";
+  const inVite = /["'](@sveltejs\/adapter-[\w-]+|svelte-adapter-[\w-]+)["']/.test(vite);
+  const config = inVite ? vite : withoutComments(readText(join(project, "svelte.config.js")) ?? readText(join(project, "svelte.config.mjs")) ?? readText(join(project, "svelte.config.ts")) ?? "");
   if (!/adapter-static/.test(config)) return { unsupported: "SvelteKit without @sveltejs/adapter-static runs on a server. Switch to adapter-static, or host the blog separately and proxy /blog to it." };
-  return { outDir: stringOption(config, "pages") ?? "build", publicDir: "static", evidence: ["svelte.config uses adapter-static"] };
+  // vite.config holds other plugins' options too, so there only the adapter call's `pages` counts.
+  const name = /\bimport\s+(\w+)\s+from\s+["']@sveltejs\/adapter-static["']/.exec(config)?.[1] ?? "adapter";
+  const options = inVite ? new RegExp(`\\b${name}\\s*\\(\\s*(\\)|\\{[^}]*\\})`).exec(config)?.[1] : config;
+  // `pages` set to something other than a plain string cannot be read here: add then asks for --out.
+  const unreadable = options === undefined || /\bpages\s*[:,}]/.test(options);
+  return { outDir: stringOption(options, "pages") ?? (unreadable ? null : "build"), publicDir: "static", evidence: [`${inVite ? "vite.config" : "svelte.config"} uses adapter-static`] };
 }
 
 function nuxtHost(script: string): Partial<HostInfo> {
@@ -174,7 +201,7 @@ export function detectHost(projectInput: string, overrides: { out?: string | und
   if (framework === "astro") {
     const config = firstConfig(project, "astro");
     found = { outDir: stringOption(config?.text, "outDir") ?? "dist", publicDir: stringOption(config?.text, "publicDir") ?? "public", evidence: ["astro build writes dist unless outDir is set"] };
-  } else if (framework === "next") found = nextHost(project);
+  } else if (framework === "next") found = nextHost(project, Boolean(overrides.out));
   else if (framework === "sveltekit") found = svelteHost(project);
   else if (framework === "nuxt") found = nuxtHost(script);
   else if (framework === "gatsby") found = { outDir: "public", publicDir: "static", evidence: ["gatsby build writes public"] };
@@ -186,6 +213,7 @@ export function detectHost(projectInput: string, overrides: { out?: string | und
   const host: HostInfo = {
     framework, label: LABELS[framework] ?? framework, outDir: found.outDir ? toPosix(found.outDir) : null, publicDir: found.publicDir ? toPosix(found.publicDir) : null,
     buildScript, packageManager: packageManager(project, pkg), hasPackageJson: pkg !== null, evidence: found.evidence ?? [], unsupported: found.unsupported ?? null,
+    blocked: found.blocked ?? null,
   };
   if (overrides.out) {
     host.outDir = rel(project, resolve(project, overrides.out));
