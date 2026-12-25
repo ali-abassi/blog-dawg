@@ -26,7 +26,8 @@ draft: true
 ---
 
 Welcome. This post was scaffolded by \`blogdawg init\` — replace it with
-something your readers will bookmark, then drop \`draft: true\`.
+something your readers will bookmark, then drop \`draft: true\`. A published
+post needs at least 300 words; a shorter one stops the build.
 
 ## Frequently asked questions
 

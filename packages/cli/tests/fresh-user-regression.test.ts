@@ -58,6 +58,19 @@ it("defaults legacy authors to Person, validates types, and omits person-only ro
   expect(() => loadConfig(root)).toThrow('must be "Person" or "Organization"');
 });
 
+it("tells the first post's writer the word count that check enforces", () => {
+  const root = freshBlog(), file = join(root, "content/posts/hello-world.md");
+  const sample = readFileSync(file, "utf8"), stated = Number(/at least (\d+) words/.exec(sample)?.[1]);
+  const prose = Array.from({ length: stated }, (_, i) => `Boat ${i} came home safely.`).join(" ").split(" ");
+  const publish = (words: number) => {
+    const head = sample.slice(0, sample.indexOf("---", 3) + 3).replace("draft: true\n", "");
+    writeFileSync(file, `${head}\n\n${prose.slice(0, words).join(" ")}\n`);
+    return runCheck([], parseArgs(["--root", root]).flags, true);
+  };
+  expect(publish(stated - 1).errors.map((error) => error.code)).toContain("THIN");
+  expect(publish(stated).errors).toEqual([]);
+});
+
 it("explains a strict failure caused by warnings without converting them into errors", () => {
   const root = freshBlog();
   const normal = runCheck([], parseArgs(["--root", root]).flags, true);
